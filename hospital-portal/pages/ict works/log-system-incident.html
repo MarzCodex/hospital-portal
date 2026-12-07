@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Works | Log System Incident</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/ict-works.css">
+    <style>
+        /* ======================================== */
+        /* SYSTEM INCIDENT FORM SPECIFIC STYLES     */
+        /* ======================================== */
+
+        /* Incident banner */
+        .incident-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 4px solid #e74c3c;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .incident-banner i {
+            color: #e74c3c;
+            font-size: 18px;
+        }
+
+        .incident-banner strong {
+            font-weight: 700;
+        }
+
+        /* Detected By readonly field */
+        .form-group input[readonly].detected-by-input {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 600;
+            border-color: #fca5a5;
+            cursor: not-allowed;
+        }
+        .form-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background:#fed2d2;
+            color: #991b3b;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        /* Vendor toggle */
+        .vendor-toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #fef9e7;
+            border: 1px solid #fcd34d;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .vendor-toggle-wrap:hover {
+            background: #fef3c7;
+        }
+
+        .vendor-toggle-wrap label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #713f12;
+        }
+
+        .vendor-toggle-wrap input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #f59e0b;
+            cursor: pointer;
+        }
+
+        .vendor-toggle-wrap .vendor-hint {
+            font-size: 12px;
+            color: #a16207;
+            font-style: italic;
+            margin-left: auto;
+        }
+
+        /* Vendor section */
+        .vendor-section {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 30%);
+            border: 2px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .vendor-section.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .vendor-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #713f12;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vendor-section-title i {
+            color: #f59e0b;
+        }
+
+        /* Follow-up toggle */
+        .followup-toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .followup-toggle-wrap:hover {
+            background: #dbeafe;
+        }
+
+        .followup-toggle-wrap label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .followup-toggle-wrap input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+
+        .followup-toggle-wrap .followup-hint {
+            font-size: 12px;
+            color: #1e40af;
+            font-style: italic;
+            margin-left: auto;
+        }
+
+        /* Follow-up section */
+        .followup-section {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 30%);
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .followup-section.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .followup-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e40af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .followup-section-title i {
+            color: #3b82f6;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Container -->
+    <div id="ict-sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Header Container -->
+        <div id="header-container"></div>
+
+        <!-- Page Content -->
+        <div class="page-container">
+            <!-- Form Header with Change Type -->
+            <div class="form-header-bar">
+                    <div class="form-type-badge">
+                        <i class="fas fa-exclamation-triangle"></i>System Incident Form
+                    </div>
+                <h2><i class="fas fa-exclamation-triangle" style="color:#e74c3c;"></i> Log System Incident</h2>
+                <a href="log-activity.html" class="btn-change-type">
+                    <i class="fas fa-arrow-left"></i> Change Type
+                </a>
+            </div>
+
+            <!-- Incident Banner -->
+            <div class="incident-banner">
+                <i class="fas fa-info-circle"></i>
+                <span><strong>System Incident:</strong> Use this form when a system, network, or service is down or experiencing issues detected internally — no external user requested it.</span>
+            </div>
+
+            <form id="incidentForm" novalidate>
+
+                <!-- ══════════════════════════════════════════ -->
+                <!-- ESSENTIALS                                -->
+                <!-- ══════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-clipboard-list"></i> Essentials
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="activityDate">Date <span class="required">*</span></label>
+                            <input type="date" id="activityDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketRef">Ticket Ref (auto-generated)</label>
+                            <input type="text" id="ticketRef" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="detectedBy">Detected By <span class="required">*</span></label>
+                            <input type="text" id="detectedBy" class="detected-by-input" readonly>
+                            <div class="help-text">Auto-filled with your name (logged-in user)</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority <span class="required">*</span></label>
+                            <select id="priority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical" selected>Critical</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label>Activity Category <span class="required">*</span></label>
+                            <div class="multi-select-wrapper">
+                                <div class="multi-select-tags" id="categoryTags" tabindex="0">
+                                    <span class="multi-select-placeholder">Click to select categories...</span>
+                                </div>
+                                <div class="category-dropdown" id="categoryDropdown"></div>
+                            </div>
+                            <div class="help-text">Click to select multiple categories</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="issueTitle">Issue Title <span class="required">*</span></label>
+                            <input type="text" id="issueTitle" placeholder="e.g., Database server unreachable, Network down" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status <span class="required">*</span></label>
+                            <div class="status-group">
+                                <label><input type="radio" name="status" value="In Progress" checked> In Progress</label>
+                                <label><input type="radio" name="status" value="Blocked"> Blocked</label>
+                                <label><input type="radio" name="status" value="Done"> Done</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════ -->
+                <!-- VENDOR INVOLVEMENT                        -->
+                <!-- ══════════════════════════════════════════ -->
+                <div class="vendor-toggle-wrap">
+                    <label>
+                        <input type="checkbox" id="vendorInvolvedCheckbox">
+                        <i class="fas fa-building"></i> Vendor / External Support Involved?
+                    </label>
+                    <span class="vendor-hint">Check if external vendor assisted</span>
+                </div>
+
+                <div class="vendor-section" id="vendorSection">
+                    <div class="vendor-section-title">
+                        <i class="fas fa-building"></i> Vendor Information
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vendorCompany">Vendor Company</label>
+                            <input type="text" id="vendorCompany" placeholder="e.g., ABC Systems Ltd">
+                        </div>
+                        <div class="form-group">
+                            <label for="vendorContactName">Contact Person</label>
+                            <input type="text" id="vendorContactName" placeholder="e.g., System Admin 1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vendorContactRole">Contact Role</label>
+                            <input type="text" id="vendorContactRole" placeholder="e.g., Database Administrator">
+                        </div>
+                        <div class="form-group">
+                            <label for="vendorContactEmail">Contact Email</label>
+                            <input type="text" id="vendorContactEmail" placeholder="e.g., admin@vendor.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vendorResponseTime">Vendor Response Time</label>
+                            <input type="text" id="vendorResponseTime" placeholder="e.g., 8 min, 30 min">
+                        </div>
+                        <div class="form-group">
+                            <label for="vendorAction">Vendor Action Taken</label>
+                            <input type="text" id="vendorAction" placeholder="e.g., Remote database recovery">
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="vendorRecommendations">Vendor Recommendations</label>
+                            <textarea id="vendorRecommendations" placeholder="e.g., System update needed at month-end; replace firewall" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════ -->
+                <!-- FOLLOW-UP                                 -->
+                <!-- ══════════════════════════════════════════ -->
+                <div class="followup-toggle-wrap">
+                    <label>
+                        <input type="checkbox" id="followUpRequired">
+                        <i class="fas fa-redo"></i> Follow-up Required?
+                    </label>
+                    <span class="followup-hint">Check if action needed after this incident</span>
+                </div>
+
+                <div class="followup-section" id="followupSection">
+                    <div class="followup-section-title">
+                        <i class="fas fa-redo"></i> Follow-up Details
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="followUpDate">Follow-up Date</label>
+                            <input type="date" id="followUpDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="followUpAction">Follow-up Action</label>
+                            <input type="text" id="followUpAction" placeholder="e.g., Schedule system update, replace hardware">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════ -->
+                <!-- CONTEXT                                   -->
+                <!-- ══════════════════════════════════════════ -->
+                <details class="form-section" open>
+                    <summary class="form-section-title">
+                        <i class="fas fa-cog"></i> Context
+                        <i class="fas fa-chevron-down" style="font-size:11px; margin-left:auto; margin-right:4px;"></i>
+                    </summary>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="relatedAsset">Related Asset / System</label>
+                            <input type="text" id="relatedAsset" placeholder="e.g., SW-FL2-01">
+                        </div>
+                        <div class="form-group">
+                            <label for="assetType">Asset Type</label>
+                            <input type="text" id="assetType" placeholder="e.g., Switch, Server, Database">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location / Site</label>
+                            <input type="text" id="location" placeholder="e.g., Head Office - Server Room">
+                        </div>
+                        <div class="form-group">
+                            <label for="relatedTicket">Related Ticket (optional)</label>
+                            <select id="relatedTicket">
+                                <option value="">-- None --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime">
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration</label>
+                            <input type="text" id="duration" readonly placeholder="Auto-calculated">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="officerAssigned">Officer Assigned <span class="required">*</span></label>
+                            <select id="officerAssigned" required>
+                                <option value="">-- Select ICT Personnel --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <!-- Spacer -->
+                        </div>
+                    </div>
+                </details>
+
+                <!-- ══════════════════════════════════════════ -->
+                <!-- NOTES & EVIDENCE                          -->
+                <!-- ══════════════════════════════════════════ -->
+                <details class="form-section" open>
+                    <summary class="form-section-title">
+                        <i class="fas fa-file-alt"></i> Notes & Evidence
+                        <i class="fas fa-chevron-down" style="font-size:11px; margin-left:auto; margin-right:4px;"></i>
+                    </summary>
+
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label for="reportedProblem">Incident Description</label>
+                        <textarea id="reportedProblem" placeholder="Describe the incident in detail — what happened, when discovered, symptoms..."></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label for="workDone">Work Done / Resolution Notes</label>
+                        <textarea id="workDone" placeholder="Describe diagnosis and actions taken..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Attachments</label>
+                        <div class="attachment-input-wrapper">
+                            <button type="button" class="attachment-btn" onclick="document.getElementById('attachmentInput').click()">
+                                <i class="fas fa-paperclip"></i> Choose Files
+                            </button>
+                            <span class="help-text" id="attachmentCount">No files chosen</span>
+                            <input type="file" id="attachmentInput" multiple>
+                        </div>
+                        <div class="attachment-list" id="attachmentList"></div>
+                    </div>
+                </details>
+
+                <!-- ══════════════════════════════════════════ -->
+                <!-- ACTIONS                                   -->
+                <!-- ══════════════════════════════════════════ -->
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="saveAndAddBtn">
+                        <i class="fas fa-plus-circle"></i> Save & Add Another
+                    </button>
+                    <button type="submit" class="btn-primary" id="saveBtn">
+                        <i class="fas fa-save"></i> Save Incident
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer Container -->
+        <div id="footer-container"></div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modals-container"></div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/ict-works.js"></script>
+    <script>
+        // ========================================
+        // STATE
+        // ========================================
+        let selectedCategories = [];
+        let selectedFiles = [];
+        let currentTicketRef = '';
+
+        const ACTIVITY_TYPE = 'Support Activity';
+        const ACTIVITY_SUBTYPE = 'System Incident';
+
+        // ========================================
+        // INITIALIZE PAGE
+        // ========================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!requireLogin()) return;
+            await initICTWorksPage('log-activity');
+            await initializeForm();
+        });
+
+        async function initializeForm() {
+            // Default date
+            document.getElementById('activityDate').value = new Date().toISOString().split('T')[0];
+
+            // Generate ticket
+            currentTicketRef = generateTicketRef();
+            document.getElementById('ticketRef').value = currentTicketRef;
+
+            // Auto-fill detectedBy
+            document.getElementById('detectedBy').value = getUserName();
+
+            // Load users
+            await loadICTUsersCache();
+            populateICTUserDropdown('officerAssigned', {
+                placeholder: '-- Select ICT Personnel --',
+                filterFn: (u) => u.department === 'ICT'
+            });
+
+            // Related ticket dropdown
+            populateRelatedTicketDropdown();
+
+            // Category selector
+            setupCategorySelector('categoryTags', 'categoryDropdown', {
+                state: selectedCategories,
+                onUpdate: (state) => { selectedCategories = state; }
+            });
+
+            // Duration
+            setupDurationCalculation('startTime', 'endTime', 'duration');
+
+            // Attachments
+            setupAttachments('attachmentInput', 'attachmentList', 'attachmentCount', {
+                state: selectedFiles,
+                onUpdate: (state) => { selectedFiles = state; }
+            });
+
+            // Event listeners
+            document.getElementById('vendorInvolvedCheckbox').addEventListener('change', toggleVendorSection);
+            document.getElementById('followUpRequired').addEventListener('change', toggleFollowUpSection);
+
+            document.getElementById('incidentForm').addEventListener('submit', (e) => handleSubmit(e, false));
+            document.getElementById('saveAndAddBtn').addEventListener('click', () => handleSubmit(null, true));
+        }
+
+        // ========================================
+        // TOGGLE SECTIONS
+        // ========================================
+        function toggleVendorSection() {
+            const checkbox = document.getElementById('vendorInvolvedCheckbox');
+            const section = document.getElementById('vendorSection');
+
+            if (checkbox.checked) {
+                section.classList.add('active');
+            } else {
+                section.classList.remove('active');
+                // Clear vendor fields when unchecking
+                ['vendorCompany', 'vendorContactName', 'vendorContactRole',
+                 'vendorContactEmail', 'vendorResponseTime', 'vendorAction',
+                 'vendorRecommendations'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            }
+        }
+
+        function toggleFollowUpSection() {
+            const checkbox = document.getElementById('followUpRequired');
+            const section = document.getElementById('followupSection');
+
+            if (checkbox.checked) {
+                section.classList.add('active');
+            } else {
+                section.classList.remove('active');
+                // Clear follow-up fields when unchecking
+                ['followUpDate', 'followUpAction'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            }
+        }
+
+        // ========================================
+        // VALIDATION
+        // ========================================
+        function validateForm() {
+            const errors = [];
+
+            if (!document.getElementById('activityDate').value) {
+                errors.push('Please select a date');
+            }
+            if (!document.getElementById('issueTitle').value.trim()) {
+                errors.push('Please enter an issue title');
+            }
+            if (selectedCategories.length === 0) {
+                errors.push('Please select at least one category');
+            }
+            if (!document.querySelector('input[name="status"]:checked')) {
+                errors.push('Please select a status');
+            }
+            if (!document.getElementById('officerAssigned').value) {
+                errors.push('Please select the officer assigned');
+            }
+
+            return errors;
+        }
+
+        // ========================================
+        // FORM SUBMISSION
+        // ========================================
+        async function handleSubmit(e, addAnother = false) {
+            if (e) e.preventDefault();
+
+            const saveBtn = document.getElementById('saveBtn');
+            const saveAndAddBtn = document.getElementById('saveAndAddBtn');
+            const activeBtn = addAnother ? saveAndAddBtn : saveBtn;
+
+            const errors = validateForm();
+            if (errors.length > 0) {
+                showNotification(errors[0], 'error');
+                return;
+            }
+
+            const origBtnHTML = activeBtn.innerHTML;
+            activeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            activeBtn.disabled = true;
+            if (addAnother) saveBtn.disabled = true;
+            else saveAndAddBtn.disabled = true;
+
+            try {
+                const officerSelect = document.getElementById('officerAssigned');
+                const officerData = JSON.parse(officerSelect.selectedOptions[0].dataset.userData);
+
+                const vendorInvolved = document.getElementById('vendorInvolvedCheckbox').checked;
+                const followUpRequired = document.getElementById('followUpRequired').checked;
+
+                // Build activity object
+                const activity = {
+                    ticketRef: currentTicketRef,
+                    activityType: ACTIVITY_TYPE,
+                    activitySubtype: ACTIVITY_SUBTYPE,
+                    date: document.getElementById('activityDate').value,
+                    startTime: document.getElementById('startTime').value || null,
+                    endTime: document.getElementById('endTime').value || null,
+                    duration: document.getElementById('duration').value || null,
+                    requester: null, // No external requester for incidents
+                    detectedBy: getCurrentUserObject(),
+                    categories: [...selectedCategories],
+                    supportRequested: document.getElementById('issueTitle').value.trim(),
+                    priority: document.getElementById('priority').value,
+                    status: document.querySelector('input[name="status"]:checked').value,
+                    relatedAsset: document.getElementById('relatedAsset').value.trim() || null,
+                    assetType: document.getElementById('assetType').value.trim() || null,
+                    location: document.getElementById('location').value.trim() || null,
+                    relatedTicket: document.getElementById('relatedTicket').value || null,
+                    officerAssigned: officerData,
+                    additionalOfficers: [],
+                    reportedProblem: document.getElementById('reportedProblem').value.trim() || null,
+                    workDone: document.getElementById('workDone').value.trim() || null,
+                    attachments: [...selectedFiles],
+
+                    // Vendor fields
+                    vendorInvolved: vendorInvolved,
+                    vendorCompany: vendorInvolved ? (document.getElementById('vendorCompany').value.trim() || null) : null,
+                    vendorContactName: vendorInvolved ? (document.getElementById('vendorContactName').value.trim() || null) : null,
+                    vendorContactRole: vendorInvolved ? (document.getElementById('vendorContactRole').value.trim() || null) : null,
+                    vendorContactEmail: vendorInvolved ? (document.getElementById('vendorContactEmail').value.trim() || null) : null,
+                    vendorAction: vendorInvolved ? (document.getElementById('vendorAction').value.trim() || null) : null,
+                    vendorRecommendations: vendorInvolved ? (document.getElementById('vendorRecommendations').value.trim() || null) : null,
+                    vendorResponseTime: vendorInvolved ? (document.getElementById('vendorResponseTime').value.trim() || null) : null,
+
+                    // Scheduling (not used in System Incident)
+                    scheduledDate: null,
+                    scheduledTime: null,
+                    scheduledDuration: null,
+                    notificationReceived: false,
+                    notificationSource: null,
+
+                    // Discoveries (not used in System Incident)
+                    discoveries: [],
+
+                    // Project (not used in System Incident)
+                    projectRef: null,
+                    projectName: null,
+                    projectPhase: null,
+                    milestones: [],
+
+                    // Follow-up
+                    followUpRequired: followUpRequired,
+                    followUpDate: followUpRequired ? (document.getElementById('followUpDate').value || null) : null,
+                    followUpAction: followUpRequired ? (document.getElementById('followUpAction').value.trim() || null) : null,
+
+                    // Procurement (not used here, but keep schema)
+                    procurementRequired: false,
+                    procurementItems: []
+                };
+
+                saveActivity(activity);
+                showNotification(`✅ Incident ${currentTicketRef} logged successfully!`, 'success');
+
+                if (addAnother) {
+                    resetFormForNextIncident();
+                    showChangeTypeNotification();
+                } else {
+                    setTimeout(() => {
+                        window.location.href = `activity-details.html?ticket=${encodeURIComponent(currentTicketRef)}`;
+                    }, 1000);
+                }
+
+            } catch (error) {
+                console.error('Save error:', error);
+                showNotification('Failed to save incident. Please try again.', 'error');
+            } finally {
+                activeBtn.innerHTML = origBtnHTML;
+                activeBtn.disabled = false;
+                saveBtn.disabled = false;
+                saveAndAddBtn.disabled = false;
+            }
+        }
+
+        // ========================================
+        // RESET FOR NEXT INCIDENT
+        // ========================================
+        function resetFormForNextIncident() {
+            // Reset categories
+            selectedCategories = [];
+            document.getElementById('categoryTags').innerHTML = '<span class="multi-select-placeholder">Click to select categories...</span>';
+            renderCategoryDropdown(document.getElementById('categoryDropdown'), [], ICT_CATEGORIES);
+
+            // Reset attachments
+            selectedFiles = [];
+            document.getElementById('attachmentList').innerHTML = '';
+            document.getElementById('attachmentCount').textContent = 'No files chosen';
+
+            // Reset text fields
+            document.getElementById('issueTitle').value = '';
+            document.getElementById('relatedAsset').value = '';
+            document.getElementById('assetType').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('relatedTicket').value = '';
+            document.getElementById('startTime').value = '';
+            document.getElementById('endTime').value = '';
+            document.getElementById('duration').value = '';
+            document.getElementById('reportedProblem').value = '';
+            document.getElementById('workDone').value = '';
+
+            // Reset vendor section
+            document.getElementById('vendorInvolvedCheckbox').checked = false;
+            document.getElementById('vendorSection').classList.remove('active');
+            ['vendorCompany', 'vendorContactName', 'vendorContactRole',
+             'vendorContactEmail', 'vendorResponseTime', 'vendorAction',
+             'vendorRecommendations'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            // Reset follow-up section
+            document.getElementById('followUpRequired').checked = false;
+            document.getElementById('followupSection').classList.remove('active');
+            document.getElementById('followUpDate').value = '';
+            document.getElementById('followUpAction').value = '';
+
+            // Reset status to In Progress
+            document.querySelector('input[name="status"][value="In Progress"]').checked = true;
+
+            // New ticket ref
+            currentTicketRef = generateTicketRef();
+            document.getElementById('ticketRef').value = currentTicketRef;
+
+            // Refresh related tickets
+            populateRelatedTicketDropdown();
+
+            // Focus first field
+            document.getElementById('issueTitle').focus();
+        }
+
+        // ========================================
+        // CHANGE TYPE NOTIFICATION
+        // ========================================
+        function showChangeTypeNotification() {
+            const notif = document.createElement('div');
+            notif.className = 'notification info';
+            notif.style.cssText = 'display:flex;align-items:center;gap:10px;padding:14px 20px;';
+            notif.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>Incident saved!</span>
+                <a href="log-activity.html" style="color:white;text-decoration:underline;font-weight:700;margin-left:auto;">
+                    Change Type →
+                </a>
+            `;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 6000);
+        }
+
+        // ========================================
+        // RELATED TICKETS
+        // ========================================
+        function populateRelatedTicketDropdown() {
+            const select = document.getElementById('relatedTicket');
+            select.innerHTML = '<option value="">-- None --</option>';
+
+            const activities = getAllActivities();
+            activities
+                .filter(a => a.ticketRef && a.ticketRef !== currentTicketRef)
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+                .slice(0, 20)
+                .forEach(activity => {
+                    const option = document.createElement('option');
+                    option.value = activity.ticketRef;
+                    option.textContent = `${activity.ticketRef} — ${activity.supportRequested || 'N/A'}`;
+                    select.appendChild(option);
+                });
+        }
+
+        // ========================================
+        // UTILITY
+        // ========================================
+        function getUserName() {
+            return sessionStorage.getItem('userName') || 'User';
+        }
+    </script>
+</body>
+</html>

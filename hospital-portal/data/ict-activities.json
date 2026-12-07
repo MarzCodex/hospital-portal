@@ -6,8 +6,8 @@
     "startTime": "08:00",
     "endTime": "08:30",
     "duration": "0h 30m",
-    "requester": { "employeeId": "EMP021", "fullName": "Mark H Chacha", "department": "Laboratory" },
-    "categories": ["Network", "Printer"],
+    "requester": {"employeeId": "EMP021","fullName": "Mark H Chacha","department": "Laboratory"},
+    "categories": ["Network","Printer"],
     "supportRequested": "Network support",
     "priority": "Normal",
     "status": "Done",
@@ -15,16 +15,45 @@
     "assetType": "Switch",
     "location": "Head Office - FL2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP003", "fullName": "Ramadhan Ramadhan", "department": "ICT" },
+    "officerAssigned": {"employeeId": "EMP003","fullName": "Ramadhan Ramadhan","department": "ICT"},
     "reportedProblem": "Device not powering on",
     "workDone": "Replaced faulty component and tested.",
-    "attachments": [{ "name": "ticket-0001-before.jpg", "size": 400000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+                    {"name": "ticket-0001-before.jpg","size": 400000,"type": "image/jpeg"}
+                    ],
+    "loggedBy": {"employeeId": "EMP002","fullName": "Phillip Z.P","department": "ICT"},
     "loggedAt": "2026-11-18T08:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0002",
@@ -33,8 +62,15 @@
     "startTime": "08:30",
     "endTime": "09:30",
     "duration": "1h 0m",
-    "requester": { "employeeId": "EMP022", "fullName": "Sarah Mdoe", "department": "Laboratory" },
-    "categories": ["Hardware", "Email"],
+    "requester": {
+      "employeeId": "EMP022",
+      "fullName": "Sarah Mdoe",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Hardware",
+      "Email"
+    ],
     "supportRequested": "Hardware repair",
     "priority": "Medium",
     "status": "In Progress",
@@ -42,16 +78,57 @@
     "assetType": "Desktop",
     "location": "Laboratory - Room 3",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP004", "fullName": "Ally Suleiman", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP004",
+      "fullName": "Moza Bauti",
+      "department": "ICT"
+    },
     "reportedProblem": "Intermittent network disconnection",
     "workDone": "Reconfigured network settings and verified connectivity.",
-    "attachments": [{ "name": "ticket-0002-before.jpg", "size": 412000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0002-before.jpg",
+        "size": 412000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-19T09:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0003",
@@ -60,8 +137,15 @@
     "startTime": "09:30",
     "endTime": "11:30",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP023", "fullName": "John Komba", "department": "Laboratory" },
-    "categories": ["Software", "Access Control"],
+    "requester": {
+      "employeeId": "EMP023",
+      "fullName": "John Komba",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Software",
+      "Access Control"
+    ],
     "supportRequested": "Software installation",
     "priority": "High",
     "status": "Done",
@@ -69,16 +153,57 @@
     "assetType": "Printer",
     "location": "Radiology - Reception",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP029", "fullName": "Michael Mushi", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP029",
+      "fullName": "Steven Samwel",
+      "department": "ICT"
+    },
     "reportedProblem": "Printer jamming frequently",
     "workDone": "Cleaned and serviced the device.",
-    "attachments": [{ "name": "ticket-0003-before.jpg", "size": 424000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0003-before.jpg",
+        "size": 424000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-20T11:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-20T11:30:30Z"
+    "archivedAt": "2026-11-20T11:30:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0004",
@@ -87,8 +212,15 @@
     "startTime": "10:00",
     "endTime": "12:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP024", "fullName": "Peter Kipande", "department": "Laboratory" },
-    "categories": ["Printer", "Database"],
+    "requester": {
+      "employeeId": "EMP024",
+      "fullName": "Peter Kipande",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Printer",
+      "Database"
+    ],
     "supportRequested": "Printer configuration",
     "priority": "Critical",
     "status": "Done",
@@ -96,16 +228,57 @@
     "assetType": "Router",
     "location": "Head Office - Server Room",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP030", "fullName": "Sarah Johnson Kimaro", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP030",
+      "fullName": "Adela Shani",
+      "department": "ICT"
+    },
     "reportedProblem": "Unable to access email",
     "workDone": "Reinstalled drivers and restarted services.",
-    "attachments": [{ "name": "ticket-0004-before.jpg", "size": 436000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0004-before.jpg",
+        "size": 436000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-21T12:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-21T12:00:30Z"
+    "archivedAt": "2026-11-21T12:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0005",
@@ -114,8 +287,15 @@
     "startTime": "10:30",
     "endTime": "11:15",
     "duration": "0h 45m",
-    "requester": { "employeeId": "EMP025", "fullName": "David Mushi", "department": "Radiology" },
-    "categories": ["Email", "Power"],
+    "requester": {
+      "employeeId": "EMP025",
+      "fullName": "David Mushi",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Email",
+      "Power"
+    ],
     "supportRequested": "Email setup",
     "priority": "Normal",
     "status": "In Progress",
@@ -123,16 +303,57 @@
     "assetType": "UPS",
     "location": "Laboratory - Store",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP031", "fullName": "John Paul", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP031",
+      "fullName": "Reginald Materu",
+      "department": "ICT"
+    },
     "reportedProblem": "Slow system performance",
     "workDone": "Escalated to vendor for further diagnosis.",
-    "attachments": [{ "name": "ticket-0005-before.jpg", "size": 448000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0005-before.jpg",
+        "size": 448000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-22T11:15:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0006",
@@ -141,8 +362,15 @@
     "startTime": "11:00",
     "endTime": "12:00",
     "duration": "1h 0m",
-    "requester": { "employeeId": "EMP026", "fullName": "Mary Thomas Kileo", "department": "Radiology" },
-    "categories": ["Access Control", "Network"],
+    "requester": {
+      "employeeId": "EMP026",
+      "fullName": "Mary Thomas Kileo",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Access Control",
+      "Network"
+    ],
     "supportRequested": "Account access reset",
     "priority": "Medium",
     "status": "Done",
@@ -150,16 +378,57 @@
     "assetType": "Laptop",
     "location": "Radiology - Office 2",
     "relatedTicket": "TCK-2026-0005",
-    "officerAssigned": { "employeeId": "EMP032", "fullName": "Jane Mwangi", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP032",
+      "fullName": "Happy Sawe",
+      "department": "ICT"
+    },
     "reportedProblem": "No internet connectivity",
     "workDone": "Reset user credentials and enabled MFA.",
-    "attachments": [{ "name": "ticket-0006-before.jpg", "size": 460000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0006-before.jpg",
+        "size": 460000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-23T12:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0007",
@@ -168,8 +437,15 @@
     "startTime": "11:30",
     "endTime": "13:30",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP027", "fullName": "Grace Mwangi", "department": "Radiology" },
-    "categories": ["Database", "Hardware"],
+    "requester": {
+      "employeeId": "EMP027",
+      "fullName": "Grace Mwangi",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Database",
+      "Hardware"
+    ],
     "supportRequested": "Database restoration",
     "priority": "High",
     "status": "In Progress",
@@ -177,16 +453,57 @@
     "assetType": "Access Point",
     "location": "Head Office - FL1",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP033", "fullName": "Frank Mussa", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP033",
+      "fullName": "Charles Kitebi",
+      "department": "ICT"
+    },
     "reportedProblem": "Forgotten password / locked account",
     "workDone": "Restored from backup and validated.",
-    "attachments": [{ "name": "ticket-0007-before.jpg", "size": 472000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0007-before.jpg",
+        "size": 472000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-10-29T13:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0008",
@@ -195,8 +512,15 @@
     "startTime": "12:00",
     "endTime": "14:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP028", "fullName": "Joseph Edson Mwambola", "department": "Radiology" },
-    "categories": ["Power", "Software"],
+    "requester": {
+      "employeeId": "EMP028",
+      "fullName": "Joseph Edson Mwambola",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Power",
+      "Software"
+    ],
     "supportRequested": "Power backup check",
     "priority": "Critical",
     "status": "Done",
@@ -204,16 +528,57 @@
     "assetType": "Scanner",
     "location": "Radiology - Lab",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP076", "fullName": "Juma O. Mdoe", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP076",
+      "fullName": "Felix Kalenzo",
+      "department": "ICT"
+    },
     "reportedProblem": "Screen flickering",
     "workDone": "Swapped unit with spare and returned faulty to store.",
-    "attachments": [{ "name": "ticket-0008-before.jpg", "size": 484000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0008-before.jpg",
+        "size": 484000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-10-29T14:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-10-29T14:00:30Z"
+    "archivedAt": "2026-10-29T14:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0009",
@@ -222,8 +587,15 @@
     "startTime": "08:00",
     "endTime": "08:45",
     "duration": "0h 45m",
-    "requester": { "employeeId": "EMP065", "fullName": "James Mwakyembe", "department": "Laboratory" },
-    "categories": ["Peripheral", "Network"],
+    "requester": {
+      "employeeId": "EMP065",
+      "fullName": "James Mwakyembe",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Peripheral",
+      "Network"
+    ],
     "supportRequested": "Device replacement",
     "priority": "Normal",
     "status": "Done",
@@ -231,16 +603,57 @@
     "assetType": "Switch",
     "location": "Head Office - FL2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP001", "fullName": "System Administrator", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP001",
+      "fullName": "System Administrator",
+      "department": "ICT"
+    },
     "reportedProblem": "Scanner producing blank pages",
     "workDone": "Applied firmware update and re-tested.",
-    "attachments": [{ "name": "ticket-0009-before.jpg", "size": 496000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0009-before.jpg",
+        "size": 496000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-8T08:45:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-8T08:45:30Z"
+    "archivedAt": "2026-11-8T08:45:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0010",
@@ -249,8 +662,15 @@
     "startTime": "08:30",
     "endTime": "10:00",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP066", "fullName": "Sarah Komba", "department": "Radiology" },
-    "categories": ["Network", "Power"],
+    "requester": {
+      "employeeId": "EMP066",
+      "fullName": "Sarah Komba",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Network",
+      "Power"
+    ],
     "supportRequested": "Network support",
     "priority": "Medium",
     "status": "Done",
@@ -258,16 +678,57 @@
     "assetType": "Desktop",
     "location": "Laboratory - Room 3",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "reportedProblem": "UPS beeping continuously",
     "workDone": "Pending vendor replacement part.",
-    "attachments": [{ "name": "ticket-0010-before.jpg", "size": 508000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0010-before.jpg",
+        "size": 508000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-8T10:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0011",
@@ -276,8 +737,15 @@
     "startTime": "09:00",
     "endTime": "10:30",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP077", "fullName": "David Komba", "department": "Laboratory" },
-    "categories": ["Hardware", "Printer"],
+    "requester": {
+      "employeeId": "EMP077",
+      "fullName": "David Komba",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Hardware",
+      "Printer"
+    ],
     "supportRequested": "Hardware repair",
     "priority": "High",
     "status": "In Progress",
@@ -285,16 +753,57 @@
     "assetType": "Printer",
     "location": "Radiology - Reception",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP003", "fullName": "Ramadhan Ramadhan", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP003",
+      "fullName": "Ramadhan Ramadhan",
+      "department": "ICT"
+    },
     "reportedProblem": "Device not powering on",
     "workDone": "Replaced faulty component and tested.",
-    "attachments": [{ "name": "ticket-0011-before.jpg", "size": 520000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0011-before.jpg",
+        "size": 520000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-8T10:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0012",
@@ -303,8 +812,15 @@
     "startTime": "09:30",
     "endTime": "11:00",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP021", "fullName": "Mark H Chacha", "department": "Laboratory" },
-    "categories": ["Software", "Email"],
+    "requester": {
+      "employeeId": "EMP021",
+      "fullName": "Mark H Chacha",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Software",
+      "Email"
+    ],
     "supportRequested": "Software installation",
     "priority": "Medium",
     "status": "Done",
@@ -312,16 +828,57 @@
     "assetType": "Router",
     "location": "Head Office - Server Room",
     "relatedTicket": "TCK-2026-0011",
-    "officerAssigned": { "employeeId": "EMP004", "fullName": "Ally Suleiman", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP004",
+      "fullName": "Moza Bauti",
+      "department": "ICT"
+    },
     "reportedProblem": "Intermittent network disconnection",
     "workDone": "Reconfigured network settings and verified connectivity.",
-    "attachments": [{ "name": "ticket-0012-before.jpg", "size": 532000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0012-before.jpg",
+        "size": 532000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-9T11:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-9T11:00:30Z"
+    "archivedAt": "2026-11-9T11:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0013",
@@ -330,8 +887,15 @@
     "startTime": "10:00",
     "endTime": "12:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP022", "fullName": "Sarah Mdoe", "department": "Laboratory" },
-    "categories": ["Printer", "Access Control"],
+    "requester": {
+      "employeeId": "EMP022",
+      "fullName": "Sarah Mdoe",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Printer",
+      "Access Control"
+    ],
     "supportRequested": "Printer configuration",
     "priority": "Critical",
     "status": "In Progress",
@@ -339,16 +903,57 @@
     "assetType": "UPS",
     "location": "Laboratory - Store",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP029", "fullName": "Michael Mushi", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP029",
+      "fullName": "Steven Samwel",
+      "department": "ICT"
+    },
     "reportedProblem": "Printer jamming frequently",
     "workDone": "Cleaned and serviced the device.",
-    "attachments": [{ "name": "ticket-0013-before.jpg", "size": 544000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0013-before.jpg",
+        "size": 544000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-10-30T12:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0014",
@@ -357,8 +962,15 @@
     "startTime": "10:30",
     "endTime": "11:30",
     "duration": "1h 0m",
-    "requester": { "employeeId": "EMP023", "fullName": "John Komba", "department": "Laboratory" },
-    "categories": ["Email", "Hardware"],
+    "requester": {
+      "employeeId": "EMP023",
+      "fullName": "John Komba",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Email",
+      "Hardware"
+    ],
     "supportRequested": "Email setup",
     "priority": "Normal",
     "status": "Done",
@@ -366,16 +978,57 @@
     "assetType": "Laptop",
     "location": "Radiology - Office 2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP030", "fullName": "Sarah Johnson Kimaro", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP030",
+      "fullName": "Adela Shani",
+      "department": "ICT"
+    },
     "reportedProblem": "Unable to access email",
     "workDone": "Reinstalled drivers and restarted services.",
-    "attachments": [{ "name": "ticket-0014-before.jpg", "size": 556000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0014-before.jpg",
+        "size": 556000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-01T11:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-01T11:30:30Z"
+    "archivedAt": "2026-11-01T11:30:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0015",
@@ -384,8 +1037,15 @@
     "startTime": "11:00",
     "endTime": "12:30",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP024", "fullName": "Peter Kipande", "department": "Laboratory" },
-    "categories": ["Access Control", "Database"],
+    "requester": {
+      "employeeId": "EMP024",
+      "fullName": "Peter Kipande",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Access Control",
+      "Database"
+    ],
     "supportRequested": "Account access reset",
     "priority": "High",
     "status": "Done",
@@ -393,16 +1053,57 @@
     "assetType": "Access Point",
     "location": "Head Office - FL1",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP031", "fullName": "John Paul", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP031",
+      "fullName": "Reginald Materu",
+      "department": "ICT"
+    },
     "reportedProblem": "Slow system performance",
     "workDone": "Escalated to vendor for further diagnosis.",
-    "attachments": [{ "name": "ticket-0015-before.jpg", "size": 568000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0015-before.jpg",
+        "size": 568000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-02T12:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0016",
@@ -411,8 +1112,15 @@
     "startTime": "11:30",
     "endTime": "13:00",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP025", "fullName": "David Mushi", "department": "Radiology" },
-    "categories": ["Network", "Software"],
+    "requester": {
+      "employeeId": "EMP025",
+      "fullName": "David Mushi",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Network",
+      "Software"
+    ],
     "supportRequested": "Network support",
     "priority": "Medium",
     "status": "In Progress",
@@ -420,16 +1128,57 @@
     "assetType": "Scanner",
     "location": "Radiology - Lab",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP032", "fullName": "Jane Mwangi", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP032",
+      "fullName": "Happy Sawe",
+      "department": "ICT"
+    },
     "reportedProblem": "No internet connectivity",
     "workDone": "Reset user credentials and enabled MFA.",
-    "attachments": [{ "name": "ticket-0016-before.jpg", "size": 580000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0016-before.jpg",
+        "size": 580000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-03T13:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0017",
@@ -438,8 +1187,15 @@
     "startTime": "12:00",
     "endTime": "14:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP026", "fullName": "Mary Thomas Kileo", "department": "Radiology" },
-    "categories": ["Hardware", "Power"],
+    "requester": {
+      "employeeId": "EMP026",
+      "fullName": "Mary Thomas Kileo",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Hardware",
+      "Power"
+    ],
     "supportRequested": "Hardware repair",
     "priority": "Critical",
     "status": "Done",
@@ -447,16 +1203,57 @@
     "assetType": "Switch",
     "location": "Head Office - FL2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP033", "fullName": "Frank Mussa", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP033",
+      "fullName": "Charles Kitebi",
+      "department": "ICT"
+    },
     "reportedProblem": "Forgotten password / locked account",
     "workDone": "Restored from backup and validated.",
-    "attachments": [{ "name": "ticket-0017-before.jpg", "size": 592000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0017-before.jpg",
+        "size": 592000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-04T14:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-04T14:00:30Z"
+    "archivedAt": "2026-11-04T14:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0018",
@@ -465,8 +1262,15 @@
     "startTime": "08:00",
     "endTime": "10:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP027", "fullName": "Grace Mwangi", "department": "Radiology" },
-    "categories": ["Software", "Printer"],
+    "requester": {
+      "employeeId": "EMP027",
+      "fullName": "Grace Mwangi",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Software",
+      "Printer"
+    ],
     "supportRequested": "Software installation",
     "priority": "Normal",
     "status": "Done",
@@ -474,16 +1278,57 @@
     "assetType": "Desktop",
     "location": "Laboratory - Room 3",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP076", "fullName": "Juma O. Mdoe", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP076",
+      "fullName": "Felix Kalenzo",
+      "department": "ICT"
+    },
     "reportedProblem": "Screen flickering",
     "workDone": "Swapped unit with spare and returned faulty to store.",
-    "attachments": [{ "name": "ticket-0018-before.jpg", "size": 604000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0018-before.jpg",
+        "size": 604000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-05T10:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-05T10:00:30Z"
+    "archivedAt": "2026-11-05T10:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0019",
@@ -492,8 +1337,15 @@
     "startTime": "08:30",
     "endTime": "09:00",
     "duration": "0h 30m",
-    "requester": { "employeeId": "EMP028", "fullName": "Joseph Edson Mwambola", "department": "Radiology" },
-    "categories": ["Printer", "Email"],
+    "requester": {
+      "employeeId": "EMP028",
+      "fullName": "Joseph Edson Mwambola",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Printer",
+      "Email"
+    ],
     "supportRequested": "Printer configuration",
     "priority": "Medium",
     "status": "Done",
@@ -501,16 +1353,57 @@
     "assetType": "Printer",
     "location": "Radiology - Reception",
     "relatedTicket": "TCK-2026-0018",
-    "officerAssigned": { "employeeId": "EMP001", "fullName": "System Administrator", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP001",
+      "fullName": "System Administrator",
+      "department": "ICT"
+    },
     "reportedProblem": "Scanner producing blank pages",
     "workDone": "Applied firmware update and re-tested.",
-    "attachments": [{ "name": "ticket-0019-before.jpg", "size": 616000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0019-before.jpg",
+        "size": 616000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-06T09:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0020",
@@ -519,8 +1412,15 @@
     "startTime": "09:00",
     "endTime": "10:00",
     "duration": "1h 0m",
-    "requester": { "employeeId": "EMP065", "fullName": "James Mwakyembe", "department": "Laboratory" },
-    "categories": ["Access Control", "Hardware"],
+    "requester": {
+      "employeeId": "EMP065",
+      "fullName": "James Mwakyembe",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Access Control",
+      "Hardware"
+    ],
     "supportRequested": "Account access reset",
     "priority": "High",
     "status": "In Progress",
@@ -528,16 +1428,57 @@
     "assetType": "Router",
     "location": "Head Office - Server Room",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "reportedProblem": "UPS beeping continuously",
     "workDone": "Pending vendor replacement part.",
-    "attachments": [{ "name": "ticket-0020-before.jpg", "size": 628000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0020-before.jpg",
+        "size": 628000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-07T10:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0021",
@@ -546,8 +1487,15 @@
     "startTime": "09:30",
     "endTime": "11:00",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP066", "fullName": "Sarah Komba", "department": "Radiology" },
-    "categories": ["Database", "Network"],
+    "requester": {
+      "employeeId": "EMP066",
+      "fullName": "Sarah Komba",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Database",
+      "Network"
+    ],
     "supportRequested": "Database restoration",
     "priority": "Critical",
     "status": "Done",
@@ -555,16 +1503,57 @@
     "assetType": "UPS",
     "location": "Laboratory - Store",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP003", "fullName": "Ramadhan Ramadhan", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP003",
+      "fullName": "Ramadhan Ramadhan",
+      "department": "ICT"
+    },
     "reportedProblem": "Device not powering on",
     "workDone": "Replaced faulty component and tested.",
-    "attachments": [{ "name": "ticket-0021-before.jpg", "size": 640000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0021-before.jpg",
+        "size": 640000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-08T11:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-08T11:00:30Z"
+    "archivedAt": "2026-11-08T11:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0022",
@@ -573,8 +1562,15 @@
     "startTime": "10:00",
     "endTime": "12:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP077", "fullName": "David Komba", "department": "Laboratory" },
-    "categories": ["Power", "Peripheral"],
+    "requester": {
+      "employeeId": "EMP077",
+      "fullName": "David Komba",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Power",
+      "Peripheral"
+    ],
     "supportRequested": "Power backup check",
     "priority": "Normal",
     "status": "Done",
@@ -582,16 +1578,57 @@
     "assetType": "Laptop",
     "location": "Radiology - Office 2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP004", "fullName": "Ally Suleiman", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP004",
+      "fullName": "Moza Bauti",
+      "department": "ICT"
+    },
     "reportedProblem": "Intermittent network disconnection",
     "workDone": "Reconfigured network settings and verified connectivity.",
-    "attachments": [{ "name": "ticket-0022-before.jpg", "size": 652000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0022-before.jpg",
+        "size": 652000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-09T12:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-09T12:00:30Z"
+    "archivedAt": "2026-11-09T12:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0023",
@@ -600,8 +1637,15 @@
     "startTime": "10:30",
     "endTime": "12:30",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP021", "fullName": "Mark H Chacha", "department": "Laboratory" },
-    "categories": ["Peripheral", "Software"],
+    "requester": {
+      "employeeId": "EMP021",
+      "fullName": "Mark H Chacha",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Peripheral",
+      "Software"
+    ],
     "supportRequested": "Device replacement",
     "priority": "Medium",
     "status": "In Progress",
@@ -609,16 +1653,57 @@
     "assetType": "Access Point",
     "location": "Head Office - FL1",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP029", "fullName": "Michael Mushi", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP029",
+      "fullName": "Steven Samwel",
+      "department": "ICT"
+    },
     "reportedProblem": "Printer jamming frequently",
     "workDone": "Cleaned and serviced the device.",
-    "attachments": [{ "name": "ticket-0023-before.jpg", "size": 664000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0023-before.jpg",
+        "size": 664000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-10T12:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0024",
@@ -627,8 +1712,15 @@
     "startTime": "11:00",
     "endTime": "11:45",
     "duration": "0h 45m",
-    "requester": { "employeeId": "EMP022", "fullName": "Sarah Mdoe", "department": "Laboratory" },
-    "categories": ["Network", "Database"],
+    "requester": {
+      "employeeId": "EMP022",
+      "fullName": "Sarah Mdoe",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Network",
+      "Database"
+    ],
     "supportRequested": "Network support",
     "priority": "High",
     "status": "Done",
@@ -636,16 +1728,57 @@
     "assetType": "Scanner",
     "location": "Radiology - Lab",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP030", "fullName": "Sarah Johnson Kimaro", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP030",
+      "fullName": "Adela Shani",
+      "department": "ICT"
+    },
     "reportedProblem": "Unable to access email",
     "workDone": "Reinstalled drivers and restarted services.",
-    "attachments": [{ "name": "ticket-0024-before.jpg", "size": 676000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0024-before.jpg",
+        "size": 676000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-11T11:45:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0025",
@@ -654,8 +1787,15 @@
     "startTime": "11:30",
     "endTime": "12:30",
     "duration": "1h 0m",
-    "requester": { "employeeId": "EMP023", "fullName": "John Komba", "department": "Laboratory" },
-    "categories": ["Hardware", "Access Control"],
+    "requester": {
+      "employeeId": "EMP023",
+      "fullName": "John Komba",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Hardware",
+      "Access Control"
+    ],
     "supportRequested": "Hardware repair",
     "priority": "Critical",
     "status": "In Progress",
@@ -663,16 +1803,57 @@
     "assetType": "Switch",
     "location": "Head Office - FL2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP031", "fullName": "John Paul", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP031",
+      "fullName": "Reginald Materu",
+      "department": "ICT"
+    },
     "reportedProblem": "Slow system performance",
     "workDone": "Escalated to vendor for further diagnosis.",
-    "attachments": [{ "name": "ticket-0025-before.jpg", "size": 688000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0025-before.jpg",
+        "size": 688000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-12T12:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0026",
@@ -681,8 +1862,15 @@
     "startTime": "12:00",
     "endTime": "13:30",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP024", "fullName": "Peter Kipande", "department": "Laboratory" },
-    "categories": ["Software", "Power"],
+    "requester": {
+      "employeeId": "EMP024",
+      "fullName": "Peter Kipande",
+      "department": "Laboratory"
+    },
+    "categories": [
+      "Software",
+      "Power"
+    ],
     "supportRequested": "Software installation",
     "priority": "Normal",
     "status": "Done",
@@ -690,16 +1878,57 @@
     "assetType": "Desktop",
     "location": "Laboratory - Room 3",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP032", "fullName": "Jane Mwangi", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP032",
+      "fullName": "Happy Sawe",
+      "department": "ICT"
+    },
     "reportedProblem": "No internet connectivity",
     "workDone": "Reset user credentials and enabled MFA.",
-    "attachments": [{ "name": "ticket-0026-before.jpg", "size": 700000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0026-before.jpg",
+        "size": 700000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-13T13:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-13T13:30:30Z"
+    "archivedAt": "2026-11-13T13:30:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0027",
@@ -708,8 +1937,15 @@
     "startTime": "08:00",
     "endTime": "09:30",
     "duration": "1h 30m",
-    "requester": { "employeeId": "EMP025", "fullName": "David Mushi", "department": "Radiology" },
-    "categories": ["Email", "Printer"],
+    "requester": {
+      "employeeId": "EMP025",
+      "fullName": "David Mushi",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Email",
+      "Printer"
+    ],
     "supportRequested": "Email setup",
     "priority": "Medium",
     "status": "Done",
@@ -717,16 +1953,57 @@
     "assetType": "Printer",
     "location": "Radiology - Reception",
     "relatedTicket": "TCK-2026-0026",
-    "officerAssigned": { "employeeId": "EMP033", "fullName": "Frank Mussa", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP033",
+      "fullName": "Charles Kitebi",
+      "department": "ICT"
+    },
     "reportedProblem": "Forgotten password / locked account",
     "workDone": "Restored from backup and validated.",
-    "attachments": [{ "name": "ticket-0027-before.jpg", "size": 712000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0027-before.jpg",
+        "size": 712000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-14T09:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-14T09:30:30Z"
+    "archivedAt": "2026-11-14T09:30:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0028",
@@ -735,8 +2012,15 @@
     "startTime": "08:30",
     "endTime": "10:30",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP026", "fullName": "Mary Thomas Kileo", "department": "Radiology" },
-    "categories": ["Printer", "Network"],
+    "requester": {
+      "employeeId": "EMP026",
+      "fullName": "Mary Thomas Kileo",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Printer",
+      "Network"
+    ],
     "supportRequested": "Printer configuration",
     "priority": "High",
     "status": "Done",
@@ -744,16 +2028,57 @@
     "assetType": "Router",
     "location": "Head Office - Server Room",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP076", "fullName": "Juma O. Mdoe", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP076",
+      "fullName": "Felix Kalenzo",
+      "department": "ICT"
+    },
     "reportedProblem": "Screen flickering",
     "workDone": "Swapped unit with spare and returned faulty to store.",
-    "attachments": [{ "name": "ticket-0028-before.jpg", "size": 724000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0028-before.jpg",
+        "size": 724000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-15T10:30:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0029",
@@ -762,8 +2087,15 @@
     "startTime": "09:00",
     "endTime": "11:00",
     "duration": "2h 0m",
-    "requester": { "employeeId": "EMP027", "fullName": "Grace Mwangi", "department": "Radiology" },
-    "categories": ["Access Control", "Hardware"],
+    "requester": {
+      "employeeId": "EMP027",
+      "fullName": "Grace Mwangi",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Access Control",
+      "Hardware"
+    ],
     "supportRequested": "Account access reset",
     "priority": "Critical",
     "status": "In Progress",
@@ -771,16 +2103,57 @@
     "assetType": "UPS",
     "location": "Laboratory - Store",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP001", "fullName": "System Administrator", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP001",
+      "fullName": "System Administrator",
+      "department": "ICT"
+    },
     "reportedProblem": "Scanner producing blank pages",
     "workDone": "Applied firmware update and re-tested.",
-    "attachments": [{ "name": "ticket-0029-before.jpg", "size": 736000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0029-before.jpg",
+        "size": 736000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-16T11:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": null
+    "archivedAt": null,
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   },
   {
     "id": "TCK-2026-0030",
@@ -789,8 +2162,15 @@
     "startTime": "09:30",
     "endTime": "10:00",
     "duration": "0h 30m",
-    "requester": { "employeeId": "EMP028", "fullName": "Joseph Edson Mwambola", "department": "Radiology" },
-    "categories": ["Database", "Email"],
+    "requester": {
+      "employeeId": "EMP028",
+      "fullName": "Joseph Edson Mwambola",
+      "department": "Radiology"
+    },
+    "categories": [
+      "Database",
+      "Email"
+    ],
     "supportRequested": "Database restoration",
     "priority": "Normal",
     "status": "Done",
@@ -798,15 +2178,56 @@
     "assetType": "Laptop",
     "location": "Radiology - Office 2",
     "relatedTicket": null,
-    "officerAssigned": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "officerAssigned": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "reportedProblem": "UPS beeping continuously",
     "workDone": "Pending vendor replacement part.",
-    "attachments": [{ "name": "ticket-0030-before.jpg", "size": 748000, "type": "image/jpeg" }],
-    "loggedBy": { "employeeId": "EMP002", "fullName": "Phillip Z.P", "department": "ICT" },
+    "attachments": [
+      {
+        "name": "ticket-0030-before.jpg",
+        "size": 748000,
+        "type": "image/jpeg"
+      }
+    ],
+    "loggedBy": {
+      "employeeId": "EMP002",
+      "fullName": "Phillip Z.P",
+      "department": "ICT"
+    },
     "loggedAt": "2026-11-17T10:00:00Z",
     "editedBy": null,
     "editedAt": null,
     "isArchived": false,
-    "archivedAt": "2026-11-17T10:00:30Z"
+    "archivedAt": "2026-11-17T10:00:30Z",
+    "activityType": "Support Activity",
+    "activitySubtype": "User Request",
+    "detectedBy": null,
+    "additionalOfficers": [],
+    "vendorInvolved": false,
+    "vendorCompany": null,
+    "vendorContactName": null,
+    "vendorContactRole": null,
+    "vendorContactEmail": null,
+    "vendorAction": null,
+    "vendorRecommendations": null,
+    "vendorResponseTime": null,
+    "scheduledDate": null,
+    "scheduledTime": null,
+    "scheduledDuration": null,
+    "notificationReceived": false,
+    "notificationSource": null,
+    "discoveries": [],
+    "projectRef": null,
+    "projectName": null,
+    "projectPhase": null,
+    "milestones": [],
+    "followUpRequired": false,
+    "followUpDate": null,
+    "followUpAction": null,
+    "procurementRequired": false,
+    "procurementItems": []
   }
 ]

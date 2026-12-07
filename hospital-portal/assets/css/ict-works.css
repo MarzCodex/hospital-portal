@@ -901,3 +901,481 @@ details.form-section[open] > summary.form-section-title {
     .stats-bar { justify-content: center; }
     .pagination-bar { justify-content: center; }
 }
+
+/* ======================================== */
+/* FORM HEADER BAR (for all log forms)      */
+/* ======================================== */
+.form-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--primary);
+}
+
+.form-header-bar h2 {
+    font-size: 22px;
+    color: var(--secondary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-header-bar h2 i {
+    color: var(--primary);
+}
+
+.form-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-change-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-change-type:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.25);
+}
+
+.btn-change-type i {
+    font-size: 12px;
+}
+
+/* ======================================== */
+/* NOTIFICATION WITH CHANGE TYPE LINK       */
+/* ======================================== */
+.notification a.change-type-link {
+    color: white;
+    text-decoration: underline;
+    margin-left: 12px;
+    font-weight: 700;
+}
+
+.notification a.change-type-link:hover {
+    opacity: 0.85;
+}
+
+/* ======================================== */
+/* FORM AUDIT FOOTER                        */
+/* ======================================== */
+.form-audit-footer {
+    background: #f8fafc;
+    border: 1px solid #e0e7ee;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.form-audit-footer .audit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.form-audit-footer .audit-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-audit-footer .audit-item i {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.form-audit-footer strong {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.form-audit-footer .audit-divider {
+    color: #cbd5e1;
+}
+
+/* ======================================== */
+/* VENDOR TOGGLE SECTION                    */
+/* ======================================== */
+.vendor-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fef9e7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.vendor-toggle-wrap label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #713f12;
+    margin: 0;
+}
+
+.vendor-toggle-wrap input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #f59e0b;
+    cursor: pointer;
+}
+
+.vendor-toggle-wrap .vendor-hint {
+    font-size: 11px;
+    color: #a16207;
+    font-style: italic;
+    margin-left: auto;
+}
+
+.vendor-section {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.vendor-section.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+.vendor-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #713f12;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vendor-section-title i {
+    color: #f59e0b;
+}
+
+/* ======================================== */
+/* SCHEDULING SECTION                       */
+/* ======================================== */
+.scheduling-section {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.scheduling-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #9a3412;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.scheduling-section-title i {
+    color: #f97316;
+}
+
+/* ======================================== */
+/* DISCOVERIES SECTION (for PPM)            */
+/* ======================================== */
+.discoveries-section {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.discoveries-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.discoveries-section-title > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.discoveries-section-title i {
+    color: #10b981;
+}
+
+.btn-add-discovery {
+    padding: 6px 14px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-add-discovery:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+.discoveries-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.discoveries-table thead {
+    background: #d1fae5;
+}
+
+.discoveries-table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.discoveries-table td {
+    padding: 8px 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.discoveries-table input,
+.discoveries-table select {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    background: white;
+}
+
+.discoveries-table input:focus,
+.discoveries-table select:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.btn-remove-discovery {
+    padding: 6px 10px;
+    background: #fee2e2;
+    color: #991b1b;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.btn-remove-discovery:hover {
+    background: #fecaca;
+}
+
+.discoveries-empty {
+    text-align: center;
+    padding: 20px;
+    color: var(--gray);
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* ======================================== */
+/* PROJECT SECTION (for Project)            */
+/* ======================================== */
+.project-section {
+    background: #faf5ff;
+    border: 1px solid #d8b4fe;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.project-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b21a8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-section-title i {
+    color: #a855f7;
+}
+
+/* ======================================== */
+/* FOLLOW-UP SECTION                        */
+/* ======================================== */
+.followup-section {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.followup-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    margin-bottom: 0;
+}
+
+.followup-toggle-wrap label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e40af;
+    margin: 0;
+}
+
+.followup-toggle-wrap input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+.followup-fields {
+    display: none;
+    margin-top: 15px;
+}
+
+.followup-fields.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+/* ======================================== */
+/* ANIMATION                                */
+/* ======================================== */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================== */
+/* RESPONSIVE                               */
+/* ======================================== */
+@media (max-width: 768px) {
+    .form-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-header-right {
+        width: 100%;
+    }
+
+    .btn-change-type {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .vendor-toggle-wrap {
+        flex-wrap: wrap;
+    }
+
+    .vendor-toggle-wrap .vendor-hint {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .form-audit-footer .audit-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .form-audit-footer .audit-divider {
+        display: none;
+    }
+
+    .discoveries-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .discoveries-section-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-add-discovery {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,6 +1,7 @@
+
 /* ========================================
    ICT WORKS — SHARED JAVASCRIPT
-   Reusable across all ICT Works module pages
+   Phase 1: Foundation with Activity Types
    ======================================== */
 
 // ========================================
@@ -9,84 +10,90 @@
 const ICT_CATEGORIES = [
     "Network", "Hardware", "Software", "Helpdesk",
     "Printer", "Email", "Security", "Backup",
-    "Power","Access Control", "Database",
-    "Power", "Peripheral", "Other"
+    "Power", "Access Control", "Database", "Peripheral",
+    "Other"
 ];
 
 const ICT_STORAGE_KEY = 'ictActivities';
 const ICT_DATA_FILE = '../../data/ict-activities.json';
 
+// ═══ NEW: Activity Types ═══
+const ICT_ACTIVITY_TYPES = {
+    SUPPORT: 'Support Activity',
+    SCHEDULED: 'Scheduled Activity',
+    WORK: 'Work Activity'
+};
+
+const ICT_ACTIVITY_SUBTYPES = {
+    USER_REQUEST: 'User Request',
+    SYSTEM_INCIDENT: 'System Incident',
+    MAINTENANCE_NOTICE: 'Maintenance Notice',
+    PPM: 'PPM',
+    PROJECT: 'Project'
+};
+
+// Subtype → Parent Type mapping
+const ICT_SUBTYPE_TO_TYPE = {
+    'User Request': 'Support Activity',
+    'System Incident': 'Support Activity',
+    'Maintenance Notice': 'Scheduled Activity',
+    'PPM': 'Work Activity',
+    'Project': 'Work Activity'
+};
+
+// Subtypes that require requester
+const ICT_SUBTYPES_WITH_REQUESTER = ['User Request'];
+
+// Subtypes that require detectedBy
+const ICT_SUBTYPES_WITH_DETECTED_BY = ['System Incident', 'Maintenance Notice', 'PPM', 'Project'];
+
 // ========================================
 // GLOBAL STATE
 // ========================================
 let ictUsersCache = [];
-let ictFileDataCache = [];   // Cached file data
-let ictFileLoaded = false;   // Flag to prevent re-fetching
+let ictFileDataCache = [];
+let ictFileLoaded = false;
 
 // ========================================
-// PAGE INITIALIZATION (MAIN ENTRY POINT)
+// PAGE INITIALIZATION
 // ========================================
 async function initICTWorksPage(activeItem) {
     try {
-        // 1. Load sidebar
         const sidebarContainer = document.getElementById('ict-sidebar-container');
         if (sidebarContainer) {
             const sidebarRes = await fetch('../../components/ict-works-sidebar.html');
-            if (sidebarRes.ok) {
-                sidebarContainer.innerHTML = await sidebarRes.text();
-            } else {
-                console.error('Failed to load sidebar:', sidebarRes.status);
-            }
+            if (sidebarRes.ok) sidebarContainer.innerHTML = await sidebarRes.text();
         }
 
-        // 2. Load header
         const headerContainer = document.getElementById('header-container');
         if (headerContainer) {
             const headerRes = await fetch('../../components/header.html');
-            if (headerRes.ok) {
-                headerContainer.innerHTML = await headerRes.text();
-            }
+            if (headerRes.ok) headerContainer.innerHTML = await headerRes.text();
         }
 
-        // 3. Load footer
         const footerContainer = document.getElementById('footer-container');
         if (footerContainer) {
             const footerRes = await fetch('../../components/footer.html');
-            if (footerRes.ok) {
-                footerContainer.innerHTML = await footerRes.text();
-            }
+            if (footerRes.ok) footerContainer.innerHTML = await footerRes.text();
         }
 
-        // 4. Load modals
         const modalsContainer = document.getElementById('modals-container');
         if (modalsContainer) {
             const modalsRes = await fetch('../../components/modals.html');
-            if (modalsRes.ok) {
-                modalsContainer.innerHTML = await modalsRes.text();
-            }
+            if (modalsRes.ok) modalsContainer.innerHTML = await modalsRes.text();
         }
 
-        // 5. Load file data (once per session)
         await loadInitialActivitiesFromFile();
 
-        // 6. Highlight active sidebar item
-        if (activeItem) {
-            highlightActiveSidebarItem(activeItem);
-        }
+        if (activeItem) highlightActiveSidebarItem(activeItem);
 
-        // 7. Setup user info
         setupICTUserInfo();
 
-        // 8. Setup user dropdown
         if (typeof initUserDropdown === 'function') initUserDropdown();
 
-        // 9. Initialize sidebar toggles
         initICTSidebarToggles();
-
-        // 10. Restore sidebar state
         restoreICTSidebarState();
 
-        // 11. Resize handler
         window.addEventListener('resize', function() {
             if (typeof handleResponsiveSidebar === 'function') handleResponsiveSidebar();
         });
@@ -105,7 +112,7 @@ async function initICTWorksPage(activeItem) {
 // LOAD INITIAL ACTIVITIES FROM FILE
 // ========================================
 async function loadInitialActivitiesFromFile() {
-    if (ictFileLoaded) return;  // Already loaded this session
+    if (ictFileLoaded) return;
 
     try {
         const response = await fetch(ICT_DATA_FILE);
@@ -129,7 +136,7 @@ async function loadInitialActivitiesFromFile() {
 }
 
 // ========================================
-// SIDEBAR: ACTIVE ITEM HIGHLIGHTING
+// SIDEBAR
 // ========================================
 function highlightActiveSidebarItem(itemId) {
     document.querySelectorAll('#ictSidebar .sidebar-menu a').forEach(a => {
@@ -160,16 +167,9 @@ function highlightActiveSidebarItem(itemId) {
     const activeLink = Array.from(document.querySelectorAll('#ictSidebar .sidebar-menu a'))
         .find(a => a.getAttribute('href') === targetHref);
 
-    if (activeLink) {
-        activeLink.classList.add('active');
-    } else {
-        console.warn(`⚠️ Sidebar link not found for: "${targetHref}"`);
-    }
+    if (activeLink) activeLink.classList.add('active');
 }
 
-// ========================================
-// SIDEBAR: TOGGLES & STATE
-// ========================================
 function initICTSidebarToggles() {
     const closeBtn = document.getElementById('closeSidebarBtn');
     if (closeBtn) {
@@ -222,7 +222,7 @@ function restoreICTSidebarState() {
 }
 
 // ========================================
-// USER INFO SETUP
+// USER INFO
 // ========================================
 function setupICTUserInfo() {
     const jobTitle = sessionStorage.getItem('jobTitle') || 'Staff';
@@ -239,9 +239,6 @@ function setupICTUserInfo() {
     }
 }
 
-// ========================================
-// CURRENT USER OBJECT (for schema)
-// ========================================
 function getCurrentUserObject() {
     return {
         employeeId: sessionStorage.getItem('employeeId') || '',
@@ -251,7 +248,7 @@ function getCurrentUserObject() {
 }
 
 // ========================================
-// TICKET REF GENERATOR
+// TICKET REF
 // ========================================
 function generateTicketRef(prefix = 'TCK') {
     const year = new Date().getFullYear();
@@ -268,32 +265,22 @@ function generateTicketRef(prefix = 'TCK') {
 }
 
 // ========================================
-// ACTIVITY DATA OPERATIONS (MERGED)
+// ACTIVITY DATA OPERATIONS
 // ========================================
-
-// Merge file + localStorage, dedupe by ticketRef, sort by date desc
 function getAllActivities() {
     const localData = JSON.parse(localStorage.getItem(ICT_STORAGE_KEY) || '[]');
     const fileData = ictFileDataCache || [];
 
-    // Build map by ticketRef (localStorage wins over file for same ticket)
     const merged = new Map();
 
-    // Add file data first (base layer)
     fileData.forEach(a => {
-        if (a.ticketRef) {
-            merged.set(a.ticketRef, { ...a, _source: 'file' });
-        }
+        if (a.ticketRef) merged.set(a.ticketRef, { ...a, _source: 'file' });
     });
 
-    // Add/override with localStorage (runtime layer)
     localData.forEach(a => {
-        if (a.ticketRef) {
-            merged.set(a.ticketRef, { ...a, _source: 'local' });
-        }
+        if (a.ticketRef) merged.set(a.ticketRef, { ...a, _source: 'local' });
     });
 
-    // Convert to array and sort by date desc (newest first)
     const result = Array.from(merged.values());
     result.sort((a, b) => {
         const dateA = new Date(a.date || a.loggedAt || 0);
@@ -304,7 +291,6 @@ function getAllActivities() {
     return result;
 }
 
-// Get only localStorage-only activities (for saving operations)
 function getLocalActivities() {
     return JSON.parse(localStorage.getItem(ICT_STORAGE_KEY) || '[]');
 }
@@ -330,12 +316,15 @@ function saveActivity(activity, isEdit = false) {
             activities.unshift(activity);
         }
     } else {
-        // Auto-fill only: id, loggedBy, loggedAt
         const newActivity = {
             ...activity,
             id: activity.ticketRef,
             loggedBy: getCurrentUserObject(),
-            loggedAt: now
+            loggedAt: now,
+            editedBy: null,
+            editedAt: null,
+            isArchived: false,
+            archivedAt: null
         };
         activities.unshift(newActivity);
     }
@@ -348,11 +337,7 @@ function deleteActivity(ticketRef) {
     const activities = getLocalActivities();
     const filtered = activities.filter(a => a.ticketRef !== ticketRef);
 
-    // If the record is from file only, we can't "delete" it from file
-    // but we can hide it by not adding it back to localStorage
-    // For now, only delete if exists in localStorage
     if (filtered.length === activities.length) {
-        // Not in localStorage — check if in file
         const inFile = ictFileDataCache.find(a => a.ticketRef === ticketRef);
         if (inFile) {
             console.warn(`Activity ${ticketRef} exists only in file, cannot delete`);
@@ -373,22 +358,19 @@ function getFilteredActivities(filters = {}) {
             (a.ticketRef && a.ticketRef.toLowerCase().includes(term)) ||
             (a.supportRequested && a.supportRequested.toLowerCase().includes(term)) ||
             (a.requester?.fullName && a.requester.fullName.toLowerCase().includes(term)) ||
-            (a.officerAssigned?.fullName && a.officerAssigned.fullName.toLowerCase().includes(term))
+            (a.officerAssigned?.fullName && a.officerAssigned.fullName.toLowerCase().includes(term)) ||
+            (a.vendorCompany && a.vendorCompany.toLowerCase().includes(term))
         );
     }
 
-    if (filters.status) {
-        activities = activities.filter(a => a.status === filters.status);
-    }
-    if (filters.priority) {
-        activities = activities.filter(a => a.priority === filters.priority);
-    }
-    if (filters.startDate) {
-        activities = activities.filter(a => a.date >= filters.startDate);
-    }
-    if (filters.endDate) {
-        activities = activities.filter(a => a.date <= filters.endDate);
-    }
+    if (filters.status) activities = activities.filter(a => a.status === filters.status);
+    if (filters.priority) activities = activities.filter(a => a.priority === filters.priority);
+    if (filters.startDate) activities = activities.filter(a => a.date >= filters.startDate);
+    if (filters.endDate) activities = activities.filter(a => a.date <= filters.endDate);
+    
+    // NEW: Filter by activity type
+    if (filters.activityType) activities = activities.filter(a => a.activityType === filters.activityType);
+    if (filters.activitySubtype) activities = activities.filter(a => a.activitySubtype === filters.activitySubtype);
 
     return activities;
 }
@@ -405,8 +387,85 @@ function getDashboardStats() {
         blocked: activities.filter(a => a.status === 'Blocked').length,
         critical: activities.filter(a => a.priority === 'Critical').length,
         high: activities.filter(a => a.priority === 'High').length,
-        recent: activities.slice(0, 5)
+        recent: activities.slice(0, 5),
+        
+        // NEW: Type-based stats
+        userRequests: activities.filter(a => a.activitySubtype === 'User Request').length,
+        systemIncidents: activities.filter(a => a.activitySubtype === 'System Incident').length,
+        maintenanceNotices: activities.filter(a => a.activitySubtype === 'Maintenance Notice').length,
+        ppmActivities: activities.filter(a => a.activitySubtype === 'PPM').length,
+        projects: activities.filter(a => a.activitySubtype === 'Project').length,
+        
+        // NEW: Vendor stats
+        vendorInvolved: activities.filter(a => a.vendorInvolved).length
     };
+}
+
+// ========================================
+// NEW: ACTIVITY TYPE BADGES
+// ========================================
+function getActivityTypeBadge(type) {
+    if (!type) return '';
+    
+    const colors = {
+        'Support Activity': { bg: '#e3f2fd', color: '#1565c0', border: '#90caf9' },
+        'Scheduled Activity': { bg: '#fff3e0', color: '#e65100', border: '#ffcc80' },
+        'Work Activity': { bg: '#f3e5f5', color: '#7b1fa2', border: '#ce93d8' }
+    };
+    const c = colors[type] || { bg: '#f1f5f9', color: '#64748b', border: '#cbd5e1' };
+    return `<span style="display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${c.bg};color:${c.color};border:1px solid ${c.border};">${type || 'N/A'}</span>`;
+}
+
+function getActivitySubtypeBadge(subtype) {
+    if (!subtype) return '';
+    
+    const colors = {
+        'User Request': { bg: '#dbeafe', color: '#1e40af' },
+        'System Incident': { bg: '#fee2e2', color: '#991b1b' },
+        'Maintenance Notice': { bg: '#fef3c7', color: '#92400e' },
+        'PPM': { bg: '#d1fae5', color: '#065f46' },
+        'Project': { bg: '#ede9fe', color: '#5b21b6' }
+    };
+    const c = colors[subtype] || { bg: '#f1f5f9', color: '#64748b' };
+    return `<span style="display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${c.bg};color:${c.color};">${subtype || 'N/A'}</span>`;
+}
+
+function getVendorBadge() {
+    return `<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;background:#fef3c7;color:#92400e;margin-left:6px;"><i class="fas fa-building"></i> Vendor</span>`;
+}
+
+// ========================================
+// NEW: HELPER FUNCTIONS FOR NEW FEATURES
+// ========================================
+function requiresRequester(activitySubtype) {
+    return ICT_SUBTYPES_WITH_REQUESTER.includes(activitySubtype);
+}
+
+function requiresDetectedBy(activitySubtype) {
+    return ICT_SUBTYPES_WITH_DETECTED_BY.includes(activitySubtype);
+}
+
+function getParentType(activitySubtype) {
+    return ICT_SUBTYPE_TO_TYPE[activitySubtype] || 'Support Activity';
+}
+
+function getSubtypesForType(activityType) {
+    return Object.entries(ICT_SUBTYPE_TO_TYPE)
+        .filter(([, type]) => type === activityType)
+        .map(([subtype]) => subtype);
+}
+
+function formatDiscovery(discovery) {
+    if (!discovery) return '';
+    return `
+        <div style="padding:8px;border-left:3px solid var(--primary);background:#f8fafc;margin:4px 0;border-radius:4px;">
+            <strong>${escapeHtml(discovery.description || 'N/A')}</strong>
+            <div style="font-size:11px;color:var(--gray);margin-top:2px;">
+                Severity: ${escapeHtml(discovery.severity || 'N/A')} | 
+                Action: ${escapeHtml(discovery.actionNeeded || 'N/A')}
+            </div>
+        </div>
+    `;
 }
 
 // ========================================
@@ -518,7 +577,7 @@ function setupDurationCalculation(startId, endId, durationId) {
 }
 
 // ========================================
-// ATTACHMENTS HANDLER
+// ATTACHMENTS
 // ========================================
 function setupAttachments(inputId, listId, countId, options = {}) {
     const input = document.getElementById(inputId);
@@ -556,9 +615,7 @@ function renderAttachments(listEl, countEl, state) {
         if (countEl) countEl.textContent = 'No files chosen';
         return;
     }
-    if (countEl) {
-        countEl.textContent = `${state.length} file${state.length !== 1 ? 's' : ''} chosen`;
-    }
+    if (countEl) countEl.textContent = `${state.length} file${state.length !== 1 ? 's' : ''} chosen`;
     listEl.innerHTML = state.map((file, index) => `
         <div class="attachment-item">
             <div class="att-name">
@@ -587,9 +644,7 @@ async function loadICTUsersCache() {
         const response = await fetch('../../data/users.json');
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         ictUsersCache = await response.json();
-        if (!Array.isArray(ictUsersCache)) {
-            throw new Error('Invalid users data');
-        }
+        if (!Array.isArray(ictUsersCache)) throw new Error('Invalid users data');
         return ictUsersCache;
     } catch (error) {
         console.error('Failed to load users:', error);
@@ -606,6 +661,7 @@ function populateICTUserDropdown(selectId, options = {}) {
 
     const placeholder = options.placeholder || '-- Select User --';
     const filterFn = options.filterFn || (() => true);
+    const includeInactive = options.includeInactive || false;
     const labelFormat = options.labelFormat || ((u) => `${u.fullName || 'Unknown'} (${u.department || 'N/A'})`);
     const dataFormat = options.dataFormat || ((u) => ({
         employeeId: u.employeeId || u.id,
@@ -617,19 +673,31 @@ function populateICTUserDropdown(selectId, options = {}) {
 
     ictUsersCache
         .filter(filterFn)
-        .filter(u => u.status === 'Active')
+        .filter(u => includeInactive || u.status === 'Active')
         .sort((a, b) => (a.fullName || '').localeCompare(b.fullName || ''))
         .forEach(user => {
             const option = document.createElement('option');
             option.value = user.employeeId || user.id;
-            option.textContent = labelFormat(user);
+            
+            const isInactive = user.status !== 'Active';
+            const statusMarker = isInactive ? ' [INACTIVE]' : '';
+            option.textContent = labelFormat(user) + statusMarker;
+            
             option.dataset.userData = JSON.stringify(dataFormat(user));
+            option.dataset.status = user.status || 'Active';
+            
+            if (isInactive) {
+                option.style.color = '#b45309';
+                option.style.fontStyle = 'italic';
+                option.style.backgroundColor = '#fef9e7';
+            }
+            
             select.appendChild(option);
         });
 }
 
 // ========================================
-// UTILITY: FORMAT DATE
+// UTILITIES
 // ========================================
 function formatICTDate(dateStr) {
     if (!dateStr) return 'N/A';
@@ -654,15 +722,12 @@ function formatICTDateTime(dateStr) {
     } catch { return dateStr; }
 }
 
-// ========================================
-// UTILITY: PRIORITY / STATUS BADGES
-// ========================================
 function getPriorityBadge(priority) {
     const colors = {
         'Critical': { bg: '#c0392b', color: 'white' },
         'High': { bg: '#e67e22', color: 'white' },
         'Medium': { bg: '#f39c12', color: 'white' },
-        'Normal': { bg: '#27ae60', color: 'white' }
+        'Low': { bg: '#27ae60', color: 'white' }
     };
     const c = colors[priority] || { bg: '#95a5a6', color: 'white' };
     return `<span style="display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${c.bg};color:${c.color};">${priority || 'N/A'}</span>`;
@@ -676,6 +741,16 @@ function getStatusBadge(status) {
     };
     const c = colors[status] || { bg: '#95a5a6', color: 'white' };
     return `<span style="display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${c.bg};color:${c.color};">${status || 'N/A'}</span>`;
+}
+
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 // ========================================
@@ -698,6 +773,14 @@ window.saveActivity = saveActivity;
 window.deleteActivity = deleteActivity;
 window.getFilteredActivities = getFilteredActivities;
 window.getDashboardStats = getDashboardStats;
+window.getActivityTypeBadge = getActivityTypeBadge;
+window.getActivitySubtypeBadge = getActivitySubtypeBadge;
+window.getVendorBadge = getVendorBadge;
+window.requiresRequester = requiresRequester;
+window.requiresDetectedBy = requiresDetectedBy;
+window.getParentType = getParentType;
+window.getSubtypesForType = getSubtypesForType;
+window.formatDiscovery = formatDiscovery;
 window.setupCategorySelector = setupCategorySelector;
 window.renderCategoryTags = renderCategoryTags;
 window.renderCategoryDropdown = renderCategoryDropdown;
@@ -711,8 +794,13 @@ window.formatICTDate = formatICTDate;
 window.formatICTDateTime = formatICTDateTime;
 window.getPriorityBadge = getPriorityBadge;
 window.getStatusBadge = getStatusBadge;
+window.escapeHtml = escapeHtml;
 
-// Debug exports
 window.ictUsersCache = ictUsersCache;
 window.ICT_CATEGORIES = ICT_CATEGORIES;
 window.ICT_STORAGE_KEY = ICT_STORAGE_KEY;
+window.ICT_ACTIVITY_TYPES = ICT_ACTIVITY_TYPES;
+window.ICT_ACTIVITY_SUBTYPES = ICT_ACTIVITY_SUBTYPES;
+window.ICT_SUBTYPE_TO_TYPE = ICT_SUBTYPE_TO_TYPE;
+window.ICT_SUBTYPES_WITH_REQUESTER = ICT_SUBTYPES_WITH_REQUESTER;
+window.ICT_SUBTYPES_WITH_DETECTED_BY = ICT_SUBTYPES_WITH_DETECTED_BY;

@@ -2,7 +2,7 @@
     {
         "id": 1,
         "employeeId": "EMP001",
-        "fullName": "System Administrator",
+        "fullName": "Administrator",
         "username": "admin",
         "password": "admin123",
         "email": "admin@hospital.com",
@@ -47,7 +47,7 @@
     {
         "id": 4,
         "employeeId": "EMP004",
-        "fullName": "Ally Suleiman",
+        "fullName": "Moza Bauti",
         "username": "asuleiman",
         "password": "HPU-2026",
         "email": "ally.suleiman@hospital.com",
@@ -399,7 +399,7 @@
     {
         "id": 29,
         "employeeId": "EMP029",
-        "fullName": "Michael Mushi",
+        "fullName": "Steven Samwel",
         "username": "mmushi",
         "password": "HPU-2026",
         "email": "michael.mushi@hospital.com",
@@ -413,7 +413,7 @@
     {
         "id": 30,
         "employeeId": "EMP030",
-        "fullName": "Sarah Johnson Kimaro",
+        "fullName": "Adela Shani",
         "username": "sjohnson2",
         "password": "HPU-2026",
         "email": "sarah.johnson2@hospital.com",
@@ -427,7 +427,7 @@
     {
         "id": 31,
         "employeeId": "EMP031",
-        "fullName": "John Paul",
+        "fullName": "Reginald Materu",
         "username": "jpaul",
         "password": "HPU-2026",
         "email": "john.paul@hospital.com",
@@ -441,7 +441,7 @@
     {
         "id": 32,
         "employeeId": "EMP032",
-        "fullName": "Jane Mwangi",
+        "fullName": "Happy Sawe",
         "username": "jmwa",
         "password": "HPU-2026",
         "email": "jane.mwa@hospital.com",
@@ -455,7 +455,7 @@
     {
         "id": 33,
         "employeeId": "EMP033",
-        "fullName": "Frank Mussa",
+        "fullName": "Charles Kitebi",
         "username": "fmussa",
         "password": "HPU-2026",
         "email": "frank.mussa@hospital.com",
@@ -1057,7 +1057,7 @@
     {
         "id": 76,
         "employeeId": "EMP076",
-        "fullName": "Juma O. Mdoe",
+        "fullName": "Felix Kalenzo",
         "username": "mmdoe2",
         "password": "HPU-2026",
         "email": "juma.mdoe2@hospital.com",

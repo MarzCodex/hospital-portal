@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Works | Log PPM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/ict-works.css">
+    <style>
+        /* ======================================== */
+        /* PPM PAGE-SPECIFIC STYLES                 */
+        /* ======================================== */
+
+        /* PPM Section Numbering */
+        .ppm-section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .form-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        /* Checklist Rows (Section 4) */
+        .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .checklist-table th {
+            background: var(--secondary);
+            color: white;
+            padding: 8px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left;
+        }
+
+        .checklist-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .checklist-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .checklist-table input,
+        .checklist-table select,
+        .checklist-table textarea {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+        }
+
+        .checklist-table textarea {
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        .checklist-table .checklist-actions {
+            text-align: center;
+            width: 50px;
+        }
+
+        .checklist-table .checklist-actions button {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .checklist-table .checklist-actions button:hover {
+            background: #c0392b;
+        }
+
+        .btn-add-row {
+            padding: 8px 16px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-add-row:hover {
+            background: #219653;
+            transform: translateY(-1px);
+        }
+
+        /* Category-specific checklist panel */
+        .category-checklist-panel {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .category-checklist-panel h5 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .checklist-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 8px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 10px;
+            background: white;
+            border-radius: 6px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .checklist-item:hover {
+            background: #dbeafe;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+            color: var(--secondary);
+        }
+
+        /* Availability grid */
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        /* Consumables table */
+        .consumables-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .consumables-table th {
+            background: var(--secondary);
+            color: white;
+            padding: 8px 10px;
+            font-size: 11px;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .consumables-table td {
+            padding: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .consumables-table input,
+        .consumables-table select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* Print styles */
+        @media print {
+            .ict-sidebar, #ict-sidebar-container, #header-container, #footer-container,
+            #modals-container, .notification, .form-actions, .btn-add-row,
+            .checklist-actions, .btn-secondary, .btn-primary {
+                display: none !important;
+            }
+
+            .main-content { margin: 0 !important; }
+            .page-container { margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .form-section {
+                page-break-inside: avoid;
+                border: 1px solid #999 !important;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .checklist-table {
+                font-size: 11px;
+            }
+
+            .checklist-table th,
+            .checklist-table td {
+                padding: 4px 6px;
+            }
+
+            .checklist-table input,
+            .checklist-table select,
+            .checklist-table textarea {
+                font-size: 11px;
+            }
+
+            .checklist-items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Container -->
+    <div id="ict-sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Header Container -->
+        <div id="header-container"></div>
+
+        <!-- Page Content -->
+        <div class="page-container">
+            <div class="page-header">
+                    <div class="form-type-badge">
+                        <i class="fas fa-calendar-check"></i>PPM Work
+                    </div>
+                <h2><i class="fas fa-tools"></i> Log Planned Preventive Maintenance</h2>
+                 <a href="log-activity.html" class="btn-change-type">
+                    <i class="fas fa-arrow-left"></i> Change Type
+                </a>
+            </div>
+
+            <form id="ppmForm" novalidate>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 1: PPM RECORD & SCHEDULING                 -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">1</span>
+                        <i class="fas fa-calendar-alt"></i> PPM Record & Scheduling
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ppmRef">PPM Reference Number</label>
+                            <input type="text" id="ppmRef" readonly class="ticket-ref-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="ppmCycle">PPM Schedule / Cycle <span class="required">*</span></label>
+                            <select id="ppmCycle" required>
+                                <option value="">-- Select Cycle --</option>
+                                <option value="Weekly">Weekly</option>
+                                <option value="Monthly" selected>Monthly</option>
+                                <option value="Quarterly">Quarterly</option>
+                                <option value="Semi-Annual">Semi-Annual</option>
+                                <option value="Annual">Annual</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="ppmDate">Maintenance Date <span class="required">*</span></label>
+                            <input type="date" id="ppmDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ppmStartTime">Start Time</label>
+                            <input type="time" id="ppmStartTime">
+                        </div>
+                        <div class="form-group">
+                            <label for="ppmEndTime">End Time</label>
+                            <input type="time" id="ppmEndTime">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ppmDepartment">Department / Unit <span class="required">*</span></label>
+                            <input type="text" id="ppmDepartment" placeholder="e.g., ICT, Laboratory" required value="ICT">
+                        </div>
+                        <div class="form-group">
+                            <label for="ppmMaintenanceType">Maintenance Type <span class="required">*</span></label>
+                            <select id="ppmMaintenanceType" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="Routine Inspection" selected>Routine Inspection</option>
+                                <option value="Preventive Servicing">Preventive Servicing</option>
+                                <option value="Performance Check">Performance Check</option>
+                                <option value="Security Maintenance">Security Maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ppmStatus">Maintenance Status <span class="required">*</span></label>
+                            <select id="ppmStatus" required>
+                                <option value="">-- Select Status --</option>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="In Progress" selected>In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Partially Completed">Partially Completed</option>
+                                <option value="Deferred">Deferred</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ppmServiceImpact">Service Impact</label>
+                            <select id="ppmServiceImpact">
+                                <option value="No interruption" selected>No interruption</option>
+                                <option value="Planned downtime">Planned downtime</option>
+                                <option value="Partial service interruption">Partial service interruption</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 2: ICT EQUIPMENT IDENTIFICATION            -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">2</span>
+                        <i class="fas fa-desktop"></i> ICT Equipment Identification
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assetId">Asset ID / Tag Number <span class="required">*</span></label>
+                            <input type="text" id="assetId" placeholder="e.g., PC-LAB-14" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="equipmentName">Equipment Name <span class="required">*</span></label>
+                            <input type="text" id="equipmentName" placeholder="e.g., Desktop Computer, Server, Switch" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="equipmentCategory">Equipment Category <span class="required">*</span></label>
+                            <select id="equipmentCategory" required onchange="updateCategoryChecklist()">
+                                <option value="">-- Select Category --</option>
+                                <option value="Desktop">Desktop Computer</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Server">Server</option>
+                                <option value="Network">Network Device</option>
+                                <option value="Printer">Printer / Scanner</option>
+                                <option value="UPS">UPS / Power</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="equipmentSubcategory">Sub-Category (optional)</label>
+                            <input type="text" id="equipmentSubcategory" placeholder="e.g., Rack Server, Access Point">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="manufacturer">Manufacturer / Brand</label>
+                            <input type="text" id="manufacturer" placeholder="e.g., HP, Dell, Cisco">
+                        </div>
+                        <div class="form-group">
+                            <label for="modelNumber">Model Number</label>
+                            <input type="text" id="modelNumber" placeholder="e.g., EliteDesk 800 G6">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="serialNumber">Serial Number</label>
+                            <input type="text" id="serialNumber" placeholder="Manufacturer serial">
+                        </div>
+                        <div class="form-group">
+                            <label for="hostname">Hostname / Device Name</label>
+                            <input type="text" id="hostname" placeholder="e.g., PC-LAB-14">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ipAddress">IP Address</label>
+                            <input type="text" id="ipAddress" placeholder="e.g., 192.168.1.14">
+                        </div>
+                        <div class="form-group">
+                            <label for="macAddress">MAC Address</label>
+                            <input type="text" id="macAddress" placeholder="e.g., 00:1A:2B:3C:4D:5E">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="physicalLocation">Physical Location</label>
+                            <input type="text" id="physicalLocation" placeholder="e.g., Laboratory - Room 3">
+                        </div>
+                        <div class="form-group">
+                            <label for="equipmentOwner">Equipment Owner / User</label>
+                            <input type="text" id="equipmentOwner" placeholder="Department or user name">
+                        </div>
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="installationDate">Installation Date</label>
+                            <input type="date" id="installationDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="warrantyStatus">Warranty Status</label>
+                            <select id="warrantyStatus">
+                                <option value="">-- Select --</option>
+                                <option value="Under Warranty">Under Warranty</option>
+                                <option value="Expired">Expired</option>
+                                <option value="Unknown">Unknown</option>
+                                <option value="Not Applicable">Not Applicable</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <!-- Spacer -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 3: EQUIPMENT-SPECIFIC PPM ACTIVITIES       -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">3</span>
+                        <i class="fas fa-clipboard-check"></i> Equipment-Specific PPM Activities
+                    </div>
+
+                    <p style="font-size:13px;color:var(--gray);margin-bottom:15px;">
+                        Select equipment category in Section 2 to load relevant maintenance checklist.
+                    </p>
+
+                    <div id="categoryChecklistPanel" class="category-checklist-panel" style="display:none;">
+                        <h5 id="categoryChecklistTitle">
+                            <i class="fas fa-list-check"></i> <span id="categoryName">Category</span> Checklist
+                        </h5>
+                        <div class="checklist-items-grid" id="categoryChecklistItems">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div style="text-align:right;">
+                        <button type="button" class="btn-add-row" onclick="addSelectedChecklistToResults()">
+                            <i class="fas fa-plus"></i> Add Selected to Results (Section 4)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 4: TECHNICAL MAINTENANCE CHECKLIST         -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">4</span>
+                        <i class="fas fa-tasks"></i> Technical Maintenance Checklist & Results
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="checklist-table" id="checklistTable">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Maintenance Activity</th>
+                                    <th style="width:12%;">Result</th>
+                                    <th style="width:12%;">Condition</th>
+                                    <th style="width:15%;">Action</th>
+                                    <th style="width:25%;">Findings / Remarks</th>
+                                    <th style="width:5%;">×</th>
+                                </tr>
+                            </thead>
+                            <tbody id="checklistTableBody">
+                                <tr class="checklist-empty-row">
+                                    <td colspan="6" style="text-align:center;padding:20px;color:var(--gray);font-style:italic;">
+                                        No checklist items yet. Add from Section 3 or manually below.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button type="button" class="btn-add-row" onclick="addManualChecklistRow()">
+                        <i class="fas fa-plus"></i> Add Custom Row
+                    </button>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 5: ICT SYSTEM & SERVICE AVAILABILITY      -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">5</span>
+                        <i class="fas fa-server"></i> ICT System & Service Availability
+                    </div>
+
+                    <div class="availability-grid">
+                        <div class="form-group">
+                            <label for="operationalBefore">Operational Before PPM</label>
+                            <select id="operationalBefore">
+                                <option value="Yes" selected>Yes</option>
+                                <option value="No">No</option>
+                                <option value="Partially">Partially</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="operationalAfter">Operational After PPM</label>
+                            <select id="operationalAfter">
+                                <option value="Yes" selected>Yes</option>
+                                <option value="No">No</option>
+                                <option value="Partially">Partially</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="systemAvailability">System / Service Availability</label>
+                            <select id="systemAvailability">
+                                <option value="Operational" selected>Operational</option>
+                                <option value="Degraded">Degraded</option>
+                                <option value="Unavailable">Unavailable</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="networkConnectivity">Network Connectivity</label>
+                            <select id="networkConnectivity">
+                                <option value="Connected" selected>Connected</option>
+                                <option value="Intermittent">Intermittent</option>
+                                <option value="Disconnected">Disconnected</option>
+                                <option value="N/A">N/A</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="performanceStatus">Performance Status</label>
+                            <select id="performanceStatus">
+                                <option value="Normal" selected>Normal</option>
+                                <option value="Slow">Slow</option>
+                                <option value="Unstable">Unstable</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenanceDowntime">Maintenance Downtime (min)</label>
+                            <input type="number" id="maintenanceDowntime" placeholder="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="backupStatus">Data / Config Backup</label>
+                            <select id="backupStatus">
+                                <option value="Completed" selected>Completed</option>
+                                <option value="Not Required">Not Required</option>
+                                <option value="Failed">Failed</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="restorationStatus">Service Restoration</label>
+                            <select id="restorationStatus">
+                                <option value="Restored" selected>Restored</option>
+                                <option value="Partially Restored">Partially Restored</option>
+                                <option value="Not Restored">Not Restored</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 6: TECHNICAL FINDINGS & RECOMMENDATIONS   -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">6</span>
+                        <i class="fas fa-exclamation-triangle"></i> Technical Findings & Recommendations
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="technicalIssues">Technical Issues Identified</label>
+                            <textarea id="technicalIssues" placeholder="Defects or abnormal conditions discovered..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="potentialRisks">Potential Failure Risks</label>
+                            <textarea id="potentialRisks" placeholder="Issues that could cause future failures..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="securityFindings">Security / Vulnerability Findings</label>
+                            <textarea id="securityFindings" placeholder="Outdated software, unsupported firmware, configuration weaknesses..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="partsRequiring">Parts / Components Requiring Replacement</label>
+                            <textarea id="partsRequiring" placeholder="RAM, HDD, SSD, battery, fan, cables, PSU..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="recommendedAction">Recommended Corrective Action</label>
+                            <textarea id="recommendedAction" placeholder="Required repair, upgrade, replacement..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="findingsPriority">Priority Level</label>
+                            <select id="findingsPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="furtherIntervention">Further Intervention Required</label>
+                            <select id="furtherIntervention">
+                                <option value="No" selected>No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="followUpMaintenance">Follow-Up Maintenance Required</label>
+                            <select id="followUpMaintenance">
+                                <option value="No" selected>No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 7: CONSUMABLES & SPARE PARTS               -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">7</span>
+                        <i class="fas fa-boxes"></i> Consumables & Spare Parts
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="consumables-table" id="consumablesTable">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Component / Item</th>
+                                    <th style="width:20%;">Part Number</th>
+                                    <th style="width:10%;">Qty Used</th>
+                                    <th style="width:15%;">Source</th>
+                                    <th style="width:20%;">Replacement Reason</th>
+                                    <th style="width:5%;">×</th>
+                                </tr>
+                            </thead>
+                            <tbody id="consumablesTableBody">
+                                <tr class="checklist-empty-row">
+                                    <td colspan="6" style="text-align:center;padding:20px;color:var(--gray);font-style:italic;">
+                                        No consumables recorded. Add if parts were used.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button type="button" class="btn-add-row" onclick="addConsumableRow()">
+                        <i class="fas fa-plus"></i> Add Consumable / Part
+                    </button>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 8: COMPLETION & VERIFICATION               -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="ppm-section-number">8</span>
+                        <i class="fas fa-check-double"></i> Maintenance Completion & Verification
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ppmCompletionStatus">PPM Completion Status</label>
+                            <select id="ppmCompletionStatus">
+                                <option value="Fully Completed">Fully Completed</option>
+                                <option value="Partially Completed">Partially Completed</option>
+                                <option value="Not Completed">Not Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="finalEquipmentCondition">Final Equipment Condition</label>
+                            <select id="finalEquipmentCondition">
+                                <option value="Good" selected>Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="returnedToService">Equipment Returned to Service</label>
+                            <select id="returnedToService">
+                                <option value="Yes" selected>Yes</option>
+                                <option value="No">No</option>
+                                <option value="Restricted Operation">Restricted Operation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nextPPMDate">Next PPM Date</label>
+                            <input type="date" id="nextPPMDate">
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="outstandingIssues">Outstanding Issues</label>
+                            <textarea id="outstandingIssues" placeholder="Tasks or technical problems remaining..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="technicianName">Technician Name <span class="required">*</span></label>
+                            <input type="text" id="technicianName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="supervisorName">ICT Supervisor / Verifier</label>
+                            <input type="text" id="supervisorName" placeholder="Full name">
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="technicianRemarks">Technician Remarks</label>
+                            <textarea id="technicianRemarks" placeholder="Final technical observations..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="verificationStatus">Verification Status</label>
+                            <select id="verificationStatus">
+                                <option value="Pending" selected>Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="verificationDate">Verification Date</label>
+                            <input type="date" id="verificationDate">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- FORM ACTIONS                                       -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-actions">
+                    <a href="ict-works.html" class="btn-secondary" style="text-decoration:none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn-primary" id="savePPMBtn">
+                        <i class="fas fa-save"></i> Save PPM Record
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer Container -->
+        <div id="footer-container"></div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modals-container"></div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/ict-works.js"></script>
+    <script>
+        // ========================================
+        // PPM CATEGORY CHECKLISTS
+        // ========================================
+        const PPM_CHECKLISTS = {
+            Desktop: [
+                'Physical condition and casing inspection',
+                'Internal dust cleaning and ventilation',
+                'CPU and system performance assessment',
+                'RAM and storage health verification',
+                'HDD/SSD health and SMART status',
+                'Operating system updates and patches',
+                'Antivirus / endpoint protection status',
+                'Driver and peripheral functionality',
+                'Keyboard, mouse, monitor, ports',
+                'Backup status verification',
+                'Startup, shutdown, functionality test'
+            ],
+            Laptop: [
+                'Physical condition and casing inspection',
+                'Internal dust cleaning and fan check',
+                'Battery health and charging',
+                'CPU performance and temperature',
+                'RAM and storage health verification',
+                'HDD/SSD SMART status check',
+                'Operating system updates and patches',
+                'Antivirus / endpoint protection status',
+                'Keyboard, touchpad, ports, screen',
+                'Wi-Fi and Bluetooth functionality',
+                'Startup, shutdown, functionality test'
+            ],
+            Server: [
+                'Hardware health inspection',
+                'CPU, memory, storage utilization',
+                'RAID / disk array health',
+                'OS and patch status',
+                'Backup job verification',
+                'Cooling, ventilation, temperature',
+                'Power supply and redundant PSU',
+                'UPS and power redundancy',
+                'Network interfaces and connectivity',
+                'VM / host health (where applicable)',
+                'Server logs and error review',
+                'Service availability check'
+            ],
+            Network: [
+                'Router and switch operational status',
+                'Network port and interface health',
+                'LAN/WAN connectivity',
+                'Fiber and Ethernet cable inspection',
+                'Cable management and organization',
+                'Network device firmware status',
+                'Configuration backup verification',
+                'Performance and latency checks',
+                'VLAN and interface status',
+                'Firewall and ACL review',
+                'Wi-Fi AP functionality and coverage',
+                'Network error logs review'
+            ],
+            Printer: [
+                'Physical condition and cleaning',
+                'Paper feed and roller inspection',
+                'Toner / ink level verification',
+                'Print quality and test-print',
+                'Scanner functionality test',
+                'USB / network connectivity',
+                'Driver and firmware status',
+                'Consumables replacement needs'
+            ],
+            UPS: [
+                'UPS operational status',
+                'Battery health and backup status',
+                'Power input / output readings',
+                'Load capacity and utilization',
+                'Power cable and socket inspection',
+                'Equipment grounding status',
+                'Rack ventilation and cooling',
+                'Temperature and humidity monitoring',
+                'Power alarm and fault log',
+                'Redundant power source check'
+            ],
+            Other: [
+                'Physical condition inspection',
+                'Functional test',
+                'Configuration verification',
+                'Documentation review'
+            ]
+        };
+
+        // ========================================
+        // STATE
+        // ========================================
+        let currentPPMRef = '';
+        let checklistRowCounter = 0;
+        let consumableRowCounter = 0;
+
+        // ========================================
+        // INITIALIZE
+        // ========================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!requireLogin()) return;
+
+            await initICTWorksPage('maintenance');
+
+            initializePPMForm();
+        });
+
+        function initializePPMForm() {
+            // Generate PPM reference
+            currentPPMRef = generatePPMRef();
+            document.getElementById('ppmRef').value = currentPPMRef;
+
+            // Set default date
+            document.getElementById('ppmDate').value = new Date().toISOString().split('T')[0];
+
+            // Pre-fill technician name from logged in user
+            document.getElementById('technicianName').value = sessionStorage.getItem('userName') || '';
+
+            // Form submit handler
+            document.getElementById('ppmForm').addEventListener('submit', handlePPMSave);
+
+            // Time duration auto-calc
+            const startTime = document.getElementById('ppmStartTime');
+            const endTime = document.getElementById('ppmEndTime');
+            if (startTime && endTime) {
+                startTime.addEventListener('input', () => {
+                    // Duration auto-handling is optional
+                });
+                endTime.addEventListener('input', () => {
+                    // Duration auto-handling is optional
+                });
+            }
+        }
+
+        // ========================================
+        // PPM REFERENCE GENERATOR
+        // ========================================
+        function generatePPMRef() {
+            const year = new Date().getFullYear();
+            const existing = getAllPPMRecords();
+            const prefix = `PPM-${year}-`;
+
+            const sequences = existing
+                .filter(p => p.ppmRef && p.ppmRef.startsWith(prefix))
+                .map(p => parseInt(p.ppmRef.replace(prefix, ''), 10))
+                .filter(n => !isNaN(n));
+
+            const nextSeq = (sequences.length > 0 ? Math.max(...sequences) : 0) + 1;
+            return `${prefix}${String(nextSeq).padStart(4, '0')}`;
+        }
+
+        // ========================================
+        // GET ALL PPM RECORDS
+        // ========================================
+        function getAllPPMRecords() {
+            return JSON.parse(localStorage.getItem('ictPPMRecords') || '[]');
+        }
+
+        // ========================================
+        // SAVE PPM RECORD
+        // ========================================
+        function savePPMRecord(ppm) {
+            const records = getAllPPMRecords();
+            records.unshift(ppm);
+            localStorage.setItem('ictPPMRecords', JSON.stringify(records));
+            return ppm;
+        }
+
+        // ========================================
+        // CATEGORY CHECKLIST SWITCH
+        // ========================================
+        function updateCategoryChecklist() {
+            const category = document.getElementById('equipmentCategory').value;
+            const panel = document.getElementById('categoryChecklistPanel');
+            const title = document.getElementById('categoryChecklistTitle');
+            const nameSpan = document.getElementById('categoryName');
+            const itemsContainer = document.getElementById('categoryChecklistItems');
+
+            if (!category || !PPM_CHECKLISTS[category]) {
+                panel.style.display = 'none';
+                return;
+            }
+
+            panel.style.display = 'block';
+            nameSpan.textContent = category;
+
+            const items = PPM_CHECKLISTS[category];
+            itemsContainer.innerHTML = items.map((item, idx) => `
+                <div class="checklist-item">
+                    <input type="checkbox" id="chk-${idx}" data-activity="${escapeHtml(item)}">
+                    <label for="chk-${idx}">${escapeHtml(item)}</label>
+                </div>
+            `).join('');
+        }
+
+        // ========================================
+        // ADD SELECTED CHECKLIST TO RESULTS
+        // ========================================
+        function addSelectedChecklistToResults() {
+            const checkboxes = document.querySelectorAll('#categoryChecklistItems input[type="checkbox"]:checked');
+
+            if (checkboxes.length === 0) {
+                showNotification('Please select at least one checklist item', 'error');
+                return;
+            }
+
+            // Remove empty row if exists
+            removeEmptyRowIfPresent('checklistTableBody');
+
+            checkboxes.forEach(cb => {
+                const activity = cb.dataset.activity;
+                addChecklistRow(activity);
+            });
+
+            // Uncheck all
+            checkboxes.forEach(cb => cb.checked = false);
+
+            showNotification(`Added ${checkboxes.length} item(s) to results`, 'success');
+        }
+
+        // ========================================
+        // ADD CHECKLIST ROW (Section 4)
+        // ========================================
+        function addChecklistRow(activity = '') {
+            const tbody = document.getElementById('checklistTableBody');
+            const rowId = `chk-row-${checklistRowCounter++}`;
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.innerHTML = `
+                <td><input type="text" class="activity-name" value="${escapeHtml(activity)}" placeholder="Maintenance activity"></td>
+                <td>
+                    <select class="result-select">
+                        <option value="Pass" selected>Pass</option>
+                        <option value="Fail">Fail</option>
+                        <option value="Warning">Warning</option>
+                        <option value="Not Applicable">N/A</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="condition-select">
+                        <option value="Good" selected>Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Poor">Poor</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="action-select">
+                        <option value="Cleaned">Cleaned</option>
+                        <option value="Updated">Updated</option>
+                        <option value="Configured">Configured</option>
+                        <option value="Tested">Tested</option>
+                        <option value="Repaired">Repaired</option>
+                        <option value="Replaced">Replaced</option>
+                        <option value="Verified">Verified</option>
+                    </select>
+                </td>
+                <td><textarea class="remarks-input" placeholder="Findings / observations..."></textarea></td>
+                <td class="checklist-actions">
+                    <button type="button" onclick="removeChecklistRow('${rowId}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        }
+
+        function addManualChecklistRow() {
+            removeEmptyRowIfPresent('checklistTableBody');
+            addChecklistRow('');
+        }
+
+        function removeChecklistRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) row.remove();
+
+            // Check if empty — re-add empty state
+            const tbody = document.getElementById('checklistTableBody');
+            if (tbody.children.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="checklist-empty-row">
+                        <td colspan="6" style="text-align:center;padding:20px;color:var(--gray);font-style:italic;">
+                            No checklist items yet. Add from Section 3 or manually below.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // ========================================
+        // CONSUMABLES ROW (Section 7)
+        // ========================================
+        function addConsumableRow() {
+            const tbody = document.getElementById('consumablesTableBody');
+            const rowId = `con-row-${consumableRowCounter++}`;
+
+            removeEmptyRowIfPresent('consumablesTableBody');
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.innerHTML = `
+                <td><input type="text" class="con-item" placeholder="e.g., RAM 8GB DDR4"></td>
+                <td><input type="text" class="con-partnum" placeholder="Part #"></td>
+                <td><input type="number" class="con-qty" placeholder="1" min="1" value="1"></td>
+                <td>
+                    <select class="con-source">
+                        <option value="ICT Store">ICT Store</option>
+                        <option value="Procurement">Procurement</option>
+                        <option value="Existing Stock">Existing Stock</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="con-reason">
+                        <option value="Failed">Failed</option>
+                        <option value="Worn">Worn</option>
+                        <option value="Preventive Replacement">Preventive</option>
+                        <option value="Upgrade">Upgrade</option>
+                    </select>
+                </td>
+                <td class="checklist-actions">
+                    <button type="button" onclick="removeConsumableRow('${rowId}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        }
+
+        function removeConsumableRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) row.remove();
+
+            const tbody = document.getElementById('consumablesTableBody');
+            if (tbody.children.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="checklist-empty-row">
+                        <td colspan="6" style="text-align:center;padding:20px;color:var(--gray);font-style:italic;">
+                            No consumables recorded. Add if parts were used.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function removeEmptyRowIfPresent(tbodyId) {
+            const tbody = document.getElementById(tbodyId);
+            const emptyRow = tbody.querySelector('.checklist-empty-row');
+            if (emptyRow) emptyRow.remove();
+        }
+
+        // ========================================
+        // HANDLE FORM SUBMIT
+        // ========================================
+        async function handlePPMSave(e) {
+            e.preventDefault();
+
+            const saveBtn = document.getElementById('savePPMBtn');
+
+            // Validate required fields
+            const errors = validatePPMForm();
+            if (errors.length > 0) {
+                showNotification(errors[0], 'error');
+                return;
+            }
+
+            // Show loading
+            const origHTML = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+
+            try {
+                // Collect checklist rows
+                const checklistResults = [];
+                document.querySelectorAll('#checklistTableBody tr:not(.checklist-empty-row)').forEach(row => {
+                    checklistResults.push({
+                        activity: row.querySelector('.activity-name')?.value || '',
+                        result: row.querySelector('.result-select')?.value || '',
+                        condition: row.querySelector('.condition-select')?.value || '',
+                        action: row.querySelector('.action-select')?.value || '',
+                        remarks: row.querySelector('.remarks-input')?.value || ''
+                    });
+                });
+
+                // Collect consumables
+                const consumables = [];
+                document.querySelectorAll('#consumablesTableBody tr:not(.checklist-empty-row)').forEach(row => {
+                    consumables.push({
+                        item: row.querySelector('.con-item')?.value || '',
+                        partNumber: row.querySelector('.con-partnum')?.value || '',
+                        qtyUsed: parseInt(row.querySelector('.con-qty')?.value) || 1,
+                        source: row.querySelector('.con-source')?.value || '',
+                        reason: row.querySelector('.con-reason')?.value || ''
+                    });
+                });
+
+                // Build PPM record
+                const ppm = {
+                    id: currentPPMRef,
+                    ppmRef: currentPPMRef,
+
+                    schedule: {
+                        cycle: document.getElementById('ppmCycle').value,
+                        date: document.getElementById('ppmDate').value,
+                        startTime: document.getElementById('ppmStartTime').value || null,
+                        endTime: document.getElementById('ppmEndTime').value || null,
+                        department: document.getElementById('ppmDepartment').value.trim(),
+                        maintenanceType: document.getElementById('ppmMaintenanceType').value,
+                        status: document.getElementById('ppmStatus').value,
+                        serviceImpact: document.getElementById('ppmServiceImpact').value
+                    },
+
+                    equipment: {
+                        assetId: document.getElementById('assetId').value.trim(),
+                        name: document.getElementById('equipmentName').value.trim(),
+                        category: document.getElementById('equipmentCategory').value,
+                        subcategory: document.getElementById('equipmentSubcategory').value.trim() || null,
+                        manufacturer: document.getElementById('manufacturer').value.trim() || null,
+                        modelNumber: document.getElementById('modelNumber').value.trim() || null,
+                        serialNumber: document.getElementById('serialNumber').value.trim() || null,
+                        hostname: document.getElementById('hostname').value.trim() || null,
+                        ipAddress: document.getElementById('ipAddress').value.trim() || null,
+                        macAddress: document.getElementById('macAddress').value.trim() || null,
+                        location: document.getElementById('physicalLocation').value.trim() || null,
+                        owner: document.getElementById('equipmentOwner').value.trim() || null,
+                        installationDate: document.getElementById('installationDate').value || null,
+                        warrantyStatus: document.getElementById('warrantyStatus').value || null
+                    },
+
+                    checklistResults: checklistResults,
+
+                    availability: {
+                        operationalBefore: document.getElementById('operationalBefore').value,
+                        operationalAfter: document.getElementById('operationalAfter').value,
+                        systemStatus: document.getElementById('systemAvailability').value,
+                        networkStatus: document.getElementById('networkConnectivity').value,
+                        performanceStatus: document.getElementById('performanceStatus').value,
+                        maintenanceDowntime: parseInt(document.getElementById('maintenanceDowntime').value) || 0,
+                        backupStatus: document.getElementById('backupStatus').value,
+                        restorationStatus: document.getElementById('restorationStatus').value
+                    },
+
+                    findings: {
+                        technicalIssues: document.getElementById('technicalIssues').value.trim() || null,
+                        potentialRisks: document.getElementById('potentialRisks').value.trim() || null,
+                        securityFindings: document.getElementById('securityFindings').value.trim() || null,
+                        partsRequiring: document.getElementById('partsRequiring').value.trim() || null,
+                        recommendedAction: document.getElementById('recommendedAction').value.trim() || null,
+                        priority: document.getElementById('findingsPriority').value,
+                        furtherIntervention: document.getElementById('furtherIntervention').value === 'Yes',
+                        followUpRequired: document.getElementById('followUpMaintenance').value === 'Yes'
+                    },
+
+                    consumables: consumables,
+
+                    completion: {
+                        completionStatus: document.getElementById('ppmCompletionStatus').value,
+                        finalCondition: document.getElementById('finalEquipmentCondition').value,
+                        returnedToService: document.getElementById('returnedToService').value,
+                        outstandingIssues: document.getElementById('outstandingIssues').value.trim() || null,
+                        nextPPMDate: document.getElementById('nextPPMDate').value || null,
+                        technicianName: document.getElementById('technicianName').value.trim(),
+                        technicianRemarks: document.getElementById('technicianRemarks').value.trim() || null,
+                        supervisorName: document.getElementById('supervisorName').value.trim() || null,
+                        verificationStatus: document.getElementById('verificationStatus').value,
+                        verificationDate: document.getElementById('verificationDate').value || null
+                    },
+
+                    loggedBy: getCurrentUserObject(),
+                    loggedAt: new Date().toISOString()
+                };
+
+                savePPMRecord(ppm);
+                showNotification(`PPM Record ${currentPPMRef} saved successfully!`, 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'ict-works.html';
+                }, 1500);
+
+            } catch (error) {
+                console.error('PPM save error:', error);
+                showNotification('Failed to save PPM record. Please try again.', 'error');
+                saveBtn.innerHTML = origHTML;
+                saveBtn.disabled = false;
+            }
+        }
+
+        // ========================================
+        // VALIDATION
+        // ========================================
+        function validatePPMForm() {
+            const errors = [];
+
+            if (!document.getElementById('ppmDate').value) errors.push('Please select PPM date');
+            if (!document.getElementById('ppmCycle').value) errors.push('Please select PPM cycle');
+            if (!document.getElementById('ppmDepartment').value.trim()) errors.push('Please enter department');
+            if (!document.getElementById('ppmMaintenanceType').value) errors.push('Please select maintenance type');
+            if (!document.getElementById('ppmStatus').value) errors.push('Please select maintenance status');
+            if (!document.getElementById('assetId').value.trim()) errors.push('Please enter Asset ID');
+            if (!document.getElementById('equipmentName').value.trim()) errors.push('Please enter equipment name');
+            if (!document.getElementById('equipmentCategory').value) errors.push('Please select equipment category');
+            if (!document.getElementById('technicianName').value.trim()) errors.push('Please enter technician name');
+
+            return errors;
+        }
+
+        // ========================================
+        // UTILITIES
+        // ========================================
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ========================================
+        // EXPOSE
+        // ========================================
+        window.updateCategoryChecklist = updateCategoryChecklist;
+        window.addSelectedChecklistToResults = addSelectedChecklistToResults;
+        window.addManualChecklistRow = addManualChecklistRow;
+        window.removeChecklistRow = removeChecklistRow;
+        window.addConsumableRow = addConsumableRow;
+        window.removeConsumableRow = removeConsumableRow;
+        window.getAllPPMRecords = getAllPPMRecords;
+        window.savePPMRecord = savePPMRecord;
+    </script>
+</body>
+</html>

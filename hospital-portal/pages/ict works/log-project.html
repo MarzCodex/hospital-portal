@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Works | Log Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/ict-works.css">
+    <style>
+        /* ======================================== */
+        /* PROJECT PAGE-SPECIFIC STYLES             */
+        /* ======================================== */
+
+        .project-section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .form-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: #ede9fe;
+            color: #5b21b6;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        /* Progress bar */
+        .progress-bar-wrapper {
+            background: #f1f5f9;
+            border-radius: 10px;
+            height: 28px;
+            overflow: hidden;
+            margin: 8px 0;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition: width 0.4s ease;
+            min-width: 40px;
+        }
+
+        .progress-bar-fill.warning {
+            background: linear-gradient(90deg, #f39c12, #f1c40f);
+        }
+
+        .progress-bar-fill.danger {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+        }
+
+        /* Milestone cards */
+        .milestone-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .milestone-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 15px;
+            position: relative;
+        }
+
+        .milestone-card.completed {
+            border-left-color: #27ae60;
+            background: #f0fdf4;
+        }
+
+        .milestone-card.in-progress {
+            border-left-color: #3498db;
+            background: #eff6ff;
+        }
+
+        .milestone-card.not-started {
+            border-left-color: #95a5a6;
+        }
+
+        .milestone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .milestone-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .milestone-status-badge {
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .milestone-status-badge.completed { background: #27ae60; color: white; }
+        .milestone-status-badge.in-progress { background: #3498db; color: white; }
+        .milestone-status-badge.not-started { background: #95a5a6; color: white; }
+
+        .milestone-body {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .milestone-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 11px;
+            color: var(--gray);
+            flex-wrap: wrap;
+        }
+
+        .milestone-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .milestone-actions button {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .milestone-actions button:hover {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+        }
+
+        .milestone-actions button.delete-milestone:hover {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        /* Team members */
+        .team-member-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 50px;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .team-member-row input,
+        .team-member-row select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .team-member-row .team-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 13px;
+            justify-self: center;
+        }
+
+        .team-member-row .team-remove:hover {
+            background: #c0392b;
+        }
+
+        /* Deliverables */
+        .deliverable-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 50px;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .deliverable-row input,
+        .deliverable-row select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .deliverable-row .del-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 13px;
+            justify-self: center;
+        }
+
+        /* Risks */
+        .risk-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr 1fr 50px;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .risk-row input,
+        .risk-row select,
+        .risk-row textarea {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .risk-row .risk-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            justify-self: center;
+        }
+
+        .btn-add-row {
+            padding: 8px 16px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-add-row:hover {
+            background: #219653;
+            transform: translateY(-1px);
+        }
+
+        .empty-submessage {
+            text-align: center;
+            padding: 25px;
+            color: var(--gray);
+            font-style: italic;
+            font-size: 13px;
+            background: #f8fafc;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+        }
+
+        /* Milestone form modal-like overlay */
+        .milestone-form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 8px;
+            align-items: end;
+            padding: 12px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .milestone-form-row label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        .milestone-form-row input,
+        .milestone-form-row select,
+        .milestone-form-row textarea {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .team-member-row,
+            .deliverable-row {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-row {
+                grid-template-columns: 1fr;
+            }
+
+            .milestone-form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .ict-sidebar, #ict-sidebar-container, #header-container, #footer-container,
+            #modals-container, .notification, .form-actions, .btn-add-row,
+            .milestone-actions, .btn-secondary, .btn-primary, .milestone-form-row {
+                display: none !important;
+            }
+
+            .main-content { margin: 0 !important; }
+            .page-container { margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .form-section { page-break-inside: avoid; border: 1px solid #999 !important; }
+
+            @page { size: A4 portrait; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+    <div id="ict-sidebar-container"></div>
+
+    <div class="main-content" id="mainContent">
+        <div id="header-container"></div>
+
+        <div class="page-container">
+            <div class="page-header">
+                    <div class="form-type-badge">
+                        <i class="fas fa-calendar-check"></i>Project Work
+                    </div>
+                <h2><i class="fas fa-project-diagram"></i> Log ICT Project</h2>
+                 <a href="log-activity.html" class="btn-change-type">
+                    <i class="fas fa-arrow-left"></i> Change Type
+                </a>
+            </div>
+
+            <form id="projectForm" novalidate>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 1: PROJECT OVERVIEW                        -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">1</span>
+                        <i class="fas fa-info-circle"></i> Project Overview
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectRef">Project Reference</label>
+                            <input type="text" id="projectRef" readonly class="ticket-ref-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="projectCategory">Category <span class="required">*</span></label>
+                            <select id="projectCategory" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Software Development" selected>Software Development</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Network Upgrade">Network Upgrade</option>
+                                <option value="System Migration">System Migration</option>
+                                <option value="Integration">Integration</option>
+                                <option value="Research & Innovation">Research & Innovation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="projectName">Project Name <span class="required">*</span></label>
+                            <input type="text" id="projectName" placeholder="e.g., ICT Activity Tracking System" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="projectDescription">Project Description <span class="required">*</span></label>
+                            <textarea id="projectDescription" placeholder="Describe the project, its purpose, and expected outcomes..." required style="min-height: 80px;"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectPriority">Priority <span class="required">*</span></label>
+                            <select id="projectPriority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High" selected>High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectStatus">Project Status <span class="required">*</span></label>
+                            <select id="projectStatus" required>
+                                <option value="Planning">Planning</option>
+                                <option value="In Progress" selected>In Progress</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="Testing">Testing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectDepartment">Department / Unit <span class="required">*</span></label>
+                            <input type="text" id="projectDepartment" placeholder="e.g., ICT" required value="ICT">
+                        </div>
+                        <div class="form-group">
+                            <label for="projectProgress">Overall Progress (%)</label>
+                            <input type="number" id="projectProgress" min="0" max="100" value="0" oninput="updateProgressBar()">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 2: SCHEDULE & TIMELINE                     -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">2</span>
+                        <i class="fas fa-calendar-alt"></i> Schedule & Timeline
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="startDate">Start Date <span class="required">*</span></label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="targetEndDate">Target End Date <span class="required">*</span></label>
+                            <input type="date" id="targetEndDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="actualEndDate">Actual End Date</label>
+                            <input type="date" id="actualEndDate">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 3: PROJECT TEAM                            -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">3</span>
+                        <i class="fas fa-users"></i> Project Team
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectLead">Project Lead <span class="required">*</span></label>
+                            <select id="projectLead" required>
+                                <option value="">-- Select Lead --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <!-- Spacer -->
+                        </div>
+                    </div>
+
+                    <label style="display:block;font-size:13px;font-weight:600;color:var(--secondary);margin-bottom:10px;margin-top:15px;">
+                        Team Members
+                    </label>
+
+                    <div id="teamMembersList"></div>
+
+                    <button type="button" class="btn-add-row" onclick="addTeamMember()">
+                        <i class="fas fa-plus"></i> Add Team Member
+                    </button>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 4: MILESTONES                              -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">4</span>
+                        <i class="fas fa-flag-checkered"></i> Milestones
+                    </div>
+
+                    <div id="milestoneFormRow" class="milestone-form-row" style="display:none;">
+                        <div>
+                            <label>Milestone Name</label>
+                            <input type="text" id="newMilestoneName" placeholder="e.g., Database design">
+                        </div>
+                        <div>
+                            <label>Target Date</label>
+                            <input type="date" id="newMilestoneTarget">
+                        </div>
+                        <div>
+                            <label>Status</label>
+                            <select id="newMilestoneStatus">
+                                <option value="Not Started">Not Started</option>
+                                <option value="In Progress" selected>In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Progress %</label>
+                            <input type="number" id="newMilestoneProgress" min="0" max="100" value="0">
+                        </div>
+                        <div>
+                            <button type="button" class="btn-add-row" onclick="confirmAddMilestone()" style="width:100%;">
+                                <i class="fas fa-check"></i> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="milestonesList" class="milestone-list">
+                        <div class="empty-submessage">No milestones yet. Add your first milestone below.</div>
+                    </div>
+
+                    <button type="button" class="btn-add-row" id="showMilestoneFormBtn" onclick="showMilestoneForm()">
+                        <i class="fas fa-plus"></i> Add Milestone
+                    </button>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 5: DELIVERABLES                            -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">5</span>
+                        <i class="fas fa-box-open"></i> Deliverables
+                    </div>
+
+                    <div id="deliverablesList"></div>
+
+                    <button type="button" class="btn-add-row" onclick="addDeliverable()">
+                        <i class="fas fa-plus"></i> Add Deliverable
+                    </button>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 6: RISKS                                   -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">6</span>
+                        <i class="fas fa-exclamation-triangle"></i> Risks
+                    </div>
+
+                    <div id="risksList"></div>
+
+                    <button type="button" class="btn-add-row" onclick="addRisk()">
+                        <i class="fas fa-plus"></i> Add Risk
+                    </button>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- SECTION 7: NOTES & ATTACHMENTS                     -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="project-section-number">7</span>
+                        <i class="fas fa-file-alt"></i> Notes & Attachments
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label for="projectNotes">Project Notes</label>
+                        <textarea id="projectNotes" placeholder="Any additional notes, context, or observations..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Attachments</label>
+                        <div class="attachment-input-wrapper">
+                            <button type="button" class="attachment-btn" onclick="document.getElementById('attachmentInput').click()">
+                                <i class="fas fa-paperclip"></i> Add Files
+                            </button>
+                            <span class="help-text" id="attachmentCount">No files chosen</span>
+                            <input type="file" id="attachmentInput" multiple>
+                        </div>
+                        <div class="attachment-list" id="attachmentList"></div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════ -->
+                <!-- ACTIONS                                            -->
+                <!-- ═══════════════════════════════════════════════════ -->
+                <div class="form-actions">
+                    <a href="ict-works.html" class="btn-secondary" style="text-decoration:none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn-primary" id="saveProjectBtn">
+                        <i class="fas fa-save"></i> Save Project
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="footer-container"></div>
+    </div>
+
+    <div id="modals-container"></div>
+    <div id="notification" class="notification"></div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/ict-works.js"></script>
+    <script>
+        // ========================================
+        // STATE
+        // ========================================
+        let currentProjectRef = '';
+        let teamMembers = [];
+        let milestones = [];
+        let deliverables = [];
+        let risks = [];
+        let attachments = [];
+        let teamCounter = 0;
+        let milestoneCounter = 0;
+        let deliverableCounter = 0;
+        let riskCounter = 0;
+
+        // ========================================
+        // INITIALIZE
+        // ========================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!requireLogin()) return;
+
+            await initICTWorksPage('log-activity');
+
+            await initializeProjectForm();
+        });
+
+        async function initializeProjectForm() {
+            // Generate project ref
+            currentProjectRef = generateProjectRef();
+            document.getElementById('projectRef').value = currentProjectRef;
+
+            // Set default dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').value = today;
+
+            // Set target end (3 months from now)
+            const target = new Date();
+            target.setMonth(target.getMonth() + 3);
+            document.getElementById('targetEndDate').value = target.toISOString().split('T')[0];
+
+            // Load users for dropdowns
+            await loadICTUsersCache();
+
+            // Populate project lead dropdown
+            populateICTUserDropdown('projectLead', {
+                placeholder: '-- Select Project Lead --',
+                filterFn: (u) => u.department === 'ICT',
+                includeInactive: true
+            });
+
+            // Set up attachments
+            setupAttachments('attachmentInput', 'attachmentList', 'attachmentCount', {
+                state: attachments,
+                onUpdate: (state) => { attachments = state; }
+            });
+
+            // Form submit
+            document.getElementById('projectForm').addEventListener('submit', handleProjectSave);
+        }
+
+        // ========================================
+        // PROJECT REFERENCE GENERATOR
+        // ========================================
+        function generateProjectRef() {
+            const year = new Date().getFullYear();
+            const existing = getAllProjects();
+            const prefix = `PROJ-${year}-`;
+
+            const sequences = existing
+                .filter(p => p.projectRef && p.projectRef.startsWith(prefix))
+                .map(p => parseInt(p.projectRef.replace(prefix, ''), 10))
+                .filter(n => !isNaN(n));
+
+            const nextSeq = (sequences.length > 0 ? Math.max(...sequences) : 0) + 1;
+            return `${prefix}${String(nextSeq).padStart(3, '0')}`;
+        }
+
+        // ========================================
+        // GET ALL PROJECTS
+        // ========================================
+        function getAllProjects() {
+            return JSON.parse(localStorage.getItem('ictProjects') || '[]');
+        }
+
+        function saveProject(project) {
+            const projects = getAllProjects();
+            projects.unshift(project);
+            localStorage.setItem('ictProjects', JSON.stringify(projects));
+            return project;
+        }
+
+        // ========================================
+        // PROGRESS BAR
+        // ========================================
+        function updateProgressBar() {
+            const value = parseInt(document.getElementById('projectProgress').value) || 0;
+            const bar = document.getElementById('progressBarFill');
+            bar.style.width = `${value}%`;
+            bar.textContent = `${value}%`;
+
+            // Color states
+            bar.classList.remove('warning', 'danger');
+            if (value < 33) bar.classList.add('danger');
+            else if (value < 67) bar.classList.add('warning');
+        }
+
+        // ========================================
+        // TEAM MEMBERS
+        // ========================================
+        function addTeamMember() {
+            const rowId = `team-${teamCounter++}`;
+            const container = document.getElementById('teamMembersList');
+
+            const row = document.createElement('div');
+            row.className = 'team-member-row';
+            row.id = rowId;
+
+            const options = ictUsersCache
+                .filter(u => u.department === 'ICT')
+                .map(u => `<option value="${u.employeeId || u.id}">${escapeHtml(u.fullName)}</option>`)
+                .join('');
+
+            row.innerHTML = `
+                <select class="team-name-select">
+                    <option value="">-- Select Member --</option>
+                    ${options}
+                </select>
+                <select class="team-role-select">
+                    <option value="Developer">Developer</option>
+                    <option value="Designer">Designer</option>
+                    <option value="QA">QA</option>
+                    <option value="Analyst">Analyst</option>
+                    <option value="Advisor">Advisor</option>
+                    <option value="Reviewer">Reviewer</option>
+                </select>
+                <input type="number" class="team-hours" placeholder="Hours/wk" min="0" max="168">
+                <button type="button" class="team-remove" onclick="removeTeamMember('${rowId}')">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+            container.appendChild(row);
+        }
+
+        function removeTeamMember(rowId) {
+            document.getElementById(rowId)?.remove();
+        }
+
+        function collectTeamMembers() {
+            const members = [];
+            document.querySelectorAll('.team-member-row').forEach(row => {
+                const select = row.querySelector('.team-name-select');
+                const role = row.querySelector('.team-role-select')?.value || '';
+                const hours = parseInt(row.querySelector('.team-hours')?.value) || 0;
+
+                if (select && select.value) {
+                    const selectedOption = select.selectedOptions[0];
+                    members.push({
+                        employeeId: select.value,
+                        fullName: selectedOption?.textContent || 'Unknown',
+                        role: role,
+                        hoursPerWeek: hours
+                    });
+                }
+            });
+            return members;
+        }
+
+        // ========================================
+        // MILESTONES
+        // ========================================
+        function showMilestoneForm() {
+            document.getElementById('milestoneFormRow').style.display = 'grid';
+            document.getElementById('showMilestoneFormBtn').style.display = 'none';
+        }
+
+        function confirmAddMilestone() {
+            const name = document.getElementById('newMilestoneName').value.trim();
+            const targetDate = document.getElementById('newMilestoneTarget').value;
+            const status = document.getElementById('newMilestoneStatus').value;
+            const progress = parseInt(document.getElementById('newMilestoneProgress').value) || 0;
+
+            if (!name) {
+                showNotification('Please enter milestone name', 'error');
+                return;
+            }
+
+            const milestone = {
+                id: `M-${String(milestoneCounter + 1).padStart(3, '0')}`,
+                name: name,
+                targetDate: targetDate || null,
+                completedDate: status === 'Completed' ? new Date().toISOString().split('T')[0] : null,
+                status: status,
+                progress: progress
+            };
+
+            milestones.push(milestone);
+            milestoneCounter++;
+
+            renderMilestones();
+
+            // Reset form
+            document.getElementById('newMilestoneName').value = '';
+            document.getElementById('newMilestoneTarget').value = '';
+            document.getElementById('newMilestoneStatus').value = 'In Progress';
+            document.getElementById('newMilestoneProgress').value = 0;
+            document.getElementById('milestoneFormRow').style.display = 'none';
+            document.getElementById('showMilestoneFormBtn').style.display = 'inline-flex';
+
+            showNotification(`Milestone "${name}" added`, 'success');
+        }
+
+        function renderMilestones() {
+            const list = document.getElementById('milestonesList');
+
+            if (milestones.length === 0) {
+                list.innerHTML = '<div class="empty-submessage">No milestones yet. Add your first milestone below.</div>';
+                return;
+            }
+
+            list.innerHTML = milestones.map((m, idx) => {
+                const statusClass = m.status === 'Completed' ? 'completed' :
+                                    m.status === 'In Progress' ? 'in-progress' : 'not-started';
+                return `
+                    <div class="milestone-card ${statusClass}">
+                        <div class="milestone-header">
+                            <div class="milestone-name">${escapeHtml(m.name)}</div>
+                            <span class="milestone-status-badge ${statusClass}">${m.status}</span>
+                        </div>
+                        <div class="milestone-meta">
+                            ${m.targetDate ? `<span><i class="fas fa-calendar"></i> Target: ${formatICTDate(m.targetDate)}</span>` : ''}
+                            ${m.completedDate ? `<span><i class="fas fa-check"></i> Completed: ${formatICTDate(m.completedDate)}</span>` : ''}
+                            <span><i class="fas fa-percentage"></i> Progress: ${m.progress}%</span>
+                        </div>
+                        <div class="milestone-actions">
+                            <button type="button" class="delete-milestone" onclick="removeMilestone(${idx})" title="Remove">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function removeMilestone(index) {
+            milestones.splice(index, 1);
+            renderMilestones();
+        }
+
+        // ========================================
+        // DELIVERABLES
+        // ========================================
+        function addDeliverable() {
+            const rowId = `del-${deliverableCounter++}`;
+            const container = document.getElementById('deliverablesList');
+
+            const row = document.createElement('div');
+            row.className = 'deliverable-row';
+            row.id = rowId;
+            row.innerHTML = `
+                <input type="text" class="del-name" placeholder="e.g., Requirements Document">
+                <select class="del-status">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+                <input type="date" class="del-date">
+                <button type="button" class="del-remove" onclick="removeDeliverable('${rowId}')">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeDeliverable(rowId) {
+            document.getElementById(rowId)?.remove();
+        }
+
+        function collectDeliverables() {
+            const items = [];
+            document.querySelectorAll('.deliverable-row').forEach(row => {
+                const name = row.querySelector('.del-name')?.value.trim();
+                if (name) {
+                    items.push({
+                        name: name,
+                        status: row.querySelector('.del-status')?.value || 'Pending',
+                        date: row.querySelector('.del-date')?.value || null
+                    });
+                }
+            });
+            return items;
+        }
+
+        // ========================================
+        // RISKS
+        // ========================================
+        function addRisk() {
+            const rowId = `risk-${riskCounter++}`;
+            const container = document.getElementById('risksList');
+
+            const row = document.createElement('div');
+            row.className = 'risk-row';
+            row.id = rowId;
+            row.innerHTML = `
+                <input type="text" class="risk-desc" placeholder="Risk description">
+                <select class="risk-severity">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+                <input type="text" class="risk-mitigation" placeholder="Mitigation strategy">
+                <select class="risk-status">
+                    <option value="Open" selected>Open</option>
+                    <option value="Mitigated">Mitigated</option>
+                    <option value="Closed">Closed</option>
+                </select>
+                <button type="button" class="risk-remove" onclick="removeRisk('${rowId}')">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeRisk(rowId) {
+            document.getElementById(rowId)?.remove();
+        }
+
+        function collectRisks() {
+            const items = [];
+            document.querySelectorAll('.risk-row').forEach(row => {
+                const desc = row.querySelector('.risk-desc')?.value.trim();
+                if (desc) {
+                    items.push({
+                        description: desc,
+                        severity: row.querySelector('.risk-severity')?.value || 'Medium',
+                        mitigation: row.querySelector('.risk-mitigation')?.value.trim() || null,
+                        status: row.querySelector('.risk-status')?.value || 'Open'
+                    });
+                }
+            });
+            return items;
+        }
+
+        // ========================================
+        // SAVE PROJECT
+        // ========================================
+        async function handleProjectSave(e) {
+            e.preventDefault();
+
+            const saveBtn = document.getElementById('saveProjectBtn');
+
+            const errors = validateProjectForm();
+            if (errors.length > 0) {
+                showNotification(errors[0], 'error');
+                return;
+            }
+
+            const origHTML = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+
+            try {
+                // Get project lead
+                const leadSelect = document.getElementById('projectLead');
+                const leadOption = leadSelect.selectedOptions[0];
+                const projectLead = {
+                    employeeId: leadSelect.value,
+                    fullName: leadOption?.textContent || 'Unknown',
+                    department: 'ICT'
+                };
+
+                const project = {
+                    id: currentProjectRef,
+                    projectRef: currentProjectRef,
+
+                    overview: {
+                        name: document.getElementById('projectName').value.trim(),
+                        description: document.getElementById('projectDescription').value.trim(),
+                        category: document.getElementById('projectCategory').value,
+                        priority: document.getElementById('projectPriority').value,
+                        status: document.getElementById('projectStatus').value,
+                        progressPercent: parseInt(document.getElementById('projectProgress').value) || 0,
+                        department: document.getElementById('projectDepartment').value.trim()
+                    },
+
+                    schedule: {
+                        startDate: document.getElementById('startDate').value,
+                        targetEndDate: document.getElementById('targetEndDate').value,
+                        actualEndDate: document.getElementById('actualEndDate').value || null
+                    },
+
+                    team: {
+                        projectLead: projectLead,
+                        members: collectTeamMembers()
+                    },
+
+                    milestones: milestones,
+                    deliverables: collectDeliverables(),
+                    risks: collectRisks(),
+
+                    notes: document.getElementById('projectNotes').value.trim() || null,
+                    attachments: attachments,
+
+                    loggedBy: getCurrentUserObject(),
+                    loggedAt: new Date().toISOString(),
+                    editedBy: null,
+                    editedAt: null
+                };
+
+                saveProject(project);
+                showNotification(`Project ${currentProjectRef} saved successfully!`, 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'ict-works.html';
+                }, 1500);
+
+            } catch (error) {
+                console.error('Project save error:', error);
+                showNotification('Failed to save project. Please try again.', 'error');
+                saveBtn.innerHTML = origHTML;
+                saveBtn.disabled = false;
+            }
+        }
+
+        // ========================================
+        // VALIDATION
+        // ========================================
+        function validateProjectForm() {
+            const errors = [];
+
+            if (!document.getElementById('projectName').value.trim()) errors.push('Please enter project name');
+            if (!document.getElementById('projectDescription').value.trim()) errors.push('Please enter project description');
+            if (!document.getElementById('projectCategory').value) errors.push('Please select category');
+            if (!document.getElementById('projectPriority').value) errors.push('Please select priority');
+            if (!document.getElementById('projectStatus').value) errors.push('Please select status');
+            if (!document.getElementById('projectDepartment').value.trim()) errors.push('Please enter department');
+            if (!document.getElementById('startDate').value) errors.push('Please select start date');
+            if (!document.getElementById('targetEndDate').value) errors.push('Please select target end date');
+            if (!document.getElementById('projectLead').value) errors.push('Please select project lead');
+
+            return errors;
+        }
+
+        // ========================================
+        // UTILITIES
+        // ========================================
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ========================================
+        // EXPOSE
+        // ========================================
+        window.updateProgressBar = updateProgressBar;
+        window.addTeamMember = addTeamMember;
+        window.removeTeamMember = removeTeamMember;
+        window.showMilestoneForm = showMilestoneForm;
+        window.confirmAddMilestone = confirmAddMilestone;
+        window.removeMilestone = removeMilestone;
+        window.addDeliverable = addDeliverable;
+        window.removeDeliverable = removeDeliverable;
+        window.addRisk = addRisk;
+        window.removeRisk = removeRisk;
+        window.getAllProjects = getAllProjects;
+        window.saveProject = saveProject;
+    </script>
+</body>
+</html>
