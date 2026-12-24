@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTC Database System — Main Menu</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="app-shell">
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">CTC</div>
+      <div class="brand-text">
+        <span>JoyFull Regional Hospital</span>
+        <small>CTC Database System</small>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <a class="btn btn-ghost" href="index.html" data-nav="index.html">🏠 <span class="lbl">Home</span></a>
+      <a class="btn btn-gold" href="login.html" data-confirm="Are you sure you want to log off?">🔒 <span class="lbl">Log Off</span></a>
+      <a class="btn btn-red" href="login.html" data-confirm="Exit the database now?">⏻ <span class="lbl">Exit Database</span></a>
+      <div class="user-chip">
+        <div class="avatar" title="Account Profile">MS</div>
+        <div>
+          <span>Margareth Soipey</span>
+          <small>Data Clerk</small>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <div class="app-body">
+    <main class="main">
+
+      <div class="page-head">
+        <h1>Main Menu</h1>
+        <p>Select a module below to begin working.</p>
+        <div class="rule"></div>
+      </div>
+
+      <section class="card-grid" aria-label="System modules">
+
+        <a class="card" href="ctc.html">
+          <div class="card-icon">💊</div>
+          <h3>CTC Module</h3>
+          <p>HIV/AIDS care &amp; treatment cycles — registration, visits, and follow-up.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-gold" href="#">
+          <div class="card-icon">🧪</div>
+          <h3>HTS Module</h3>
+          <p>HIV Testing Services — client testing, counselling, and outcomes.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-red" href="#">
+          <div class="card-icon">💊</div>
+          <h3>Pharmacy Module</h3>
+          <p>ARV dispensing, stock movement, and prescription tracking.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-gold" href="#">
+          <div class="card-icon">📡</div>
+          <h3>Recency Surveillance Module</h3>
+          <p>Recent infection surveillance data collection and reporting.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-icon">📝</div>
+          <h3>Electronic Test Request Module</h3>
+          <p>Submit and track lab test requests electronically.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-red" href="#">
+          <div class="card-icon">💉</div>
+          <h3>Covid Vaccination Module</h3>
+          <p>Record and monitor COVID-19 vaccination doses.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-icon">🖐️</div>
+          <h3>Biometric Module</h3>
+          <p>Fingerprint enrollment and patient identity verification.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-gold" href="#">
+          <div class="card-icon">📊</div>
+          <h3>CTC Dashboard</h3>
+          <p>Key indicators, analytics, and performance visualisations.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-icon">🖨️</div>
+          <h3>Cross Cutting Printouts</h3>
+          <p>Standard reports and facility-level printouts.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-red" href="#">
+          <div class="card-icon">🗄️</div>
+          <h3>Backup Data</h3>
+          <p>Create, manage, and restore database backups.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card accent-gold" href="utilities.html">
+          <div class="card-icon">🛠️</div>
+          <h3>Utilities</h3>
+          <p>System maintenance, configuration, and housekeeping.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-icon">📤</div>
+          <h3>Export to NASHCoP</h3>
+          <p>Generate and submit data extracts to the national system.</p>
+          <span class="card-cta">Open Module →</span>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- ================= ASIDE ================= -->
+    <aside class="aside">
+      <div class="aside-panel">
+        <h4>Facility Registry</h4>
+        <p>Are your health facility's details complete and correct in the Online Facility Registry? Please check:</p>
+        <a href="https://link1/portal/registry" target="_blank" rel="noopener">
+          Registry record for JoyFull Regional Hospital
+        </a>
+      </div>
+
+      <div class="aside-panel help">
+        <h4>Help Desk</h4>
+        <p>Need assistance? Contact the support team.</p>
+        <a href="mailto:helpdesk@joyfull.org.uk">helpdesk@joyfull.org.uk</a>
+      </div>
+
+      <div class="aside-panel info">
+        <h4>More Information</h4>
+        <p>Learn more about this system and its modules.</p>
+        <button class="btn btn-outline" type="button">More Info</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <div class="footer-item"><b>Dataset Version</b> 1.02 v4.301</div>
+    <div class="footer-item"><b>Front-End Version</b> 1.02 v4.301 Production</div>
+    <div class="footer-item">
+      <span class="status-dot"></span>
+      <b>Online:</b> <span>CTCdata</span>
+    </div>
+    <div class="footer-item"><b>Server Type</b> PostGre Server (CTC-SERVER)</div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

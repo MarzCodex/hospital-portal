@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biometric Registration / Verification — CTC Module</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/biometric.css" />
+</head>
+<body class="app-shell">
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">CTC</div>
+      <div class="brand-text">
+        <span>JoyFull Regional Hospital</span>
+        <small>CTC Database System</small>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <a class="btn btn-ghost" href="index.html" data-nav="index.html">🏠 <span class="lbl">Home</span></a>
+      <a class="btn btn-gold" href="#" data-confirm="Are you sure you want to log off?">🔒 <span class="lbl">Log Off</span></a>
+      <a class="btn btn-red" href="#" data-confirm="Exit the database now?">⏻ <span class="lbl">Exit Database</span></a>
+      <div class="user-chip">
+        <div class="avatar" title="Account Profile">MS</div>
+        <div>
+          <span>Margareth Soipey</span>
+          <small>Data Clerk</small>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <div class="app-body">
+    <main class="main">
+
+      <!-- Breadcrumbs -->
+      <div class="crumb-bar">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Main Menu</a>
+          <span class="sep">›</span>
+          <a href="ctc.html">CTC Module</a>
+          <span class="sep">›</span>
+          <span class="current">Biometric Registration / Verification</span>
+        </nav>
+        <a class="btn btn-outline" href="ctc.html">← Back to CTC Module</a>
+      </div>
+
+      <!-- Page title -->
+      <div class="page-head">
+        <h1>Client Fingerprints Registration / Verification</h1>
+        <p>Enroll or verify a client's biometric identity.</p>
+        <div class="rule"></div>
+      </div>
+
+      <!-- ---------- Facility info strip ---------- -->
+      <section class="facility-strip" aria-label="Facility information">
+        <div class="facility-item">
+          <div class="lbl">Facility Name</div>
+          <div class="val">JoyFull Regional Hospital</div>
+        </div>
+        <div class="facility-item">
+          <div class="lbl">Facility HRFID</div>
+          <div class="val">34500-12</div>
+        </div>
+        <div class="facility-item">
+          <div class="lbl">Facility CTCID</div>
+          <div class="val">07-66-975</div>
+        </div>
+        <div class="facility-item">
+          <div class="lbl">Council</div>
+          <div class="val">Shang-Hai</div>
+        </div>
+      </section>
+
+      <!-- ---------- Section banner ---------- -->
+      <div class="section-banner">CTC Service Point</div>
+
+      <!-- ---------- Patient search panel ---------- -->
+      <section class="patient-panel" aria-label="Patient search">
+
+        <div class="patient-grid">
+
+          <div class="field">
+            <label for="patientId">Patient ID</label>
+            <input type="text" id="patientId" name="patientId" placeholder="e.g. CTC-2026-000123" />
+          </div>
+
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" placeholder="First name" />
+          </div>
+
+          <div class="field">
+            <label for="middleName">Middle Name</label>
+            <input type="text" id="middleName" name="middleName" placeholder="Middle name" />
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Last name" />
+          </div>
+
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex">
+              <option value="">— Select —</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="0" max="120" placeholder="e.g. 32" />
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" />
+          </div>
+
+        </div>
+
+        <!-- Action buttons -->
+        <div class="action-row">
+          <button type="button" class="btn-fingerprint" id="btnFingerprint">
+            <span class="hand">🤚</span> FingerPrint
+          </button>
+          <button type="button" class="btn-search" id="btnSearch">
+            🔍 Search Client
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ---------- Two tabular result cards ---------- -->
+      <section class="result-grid" aria-label="Client identity tables">
+
+        <!-- LEFT: Unique Client Identity Numbers -->
+        <div class="table-card">
+          <div class="table-card-header">
+            Aina ya Namba ya Utambulisho wa Pekee wa Mteja
+            <span class="badge">Unique IDs</span>
+          </div>
+          <table id="uniqueIdTable">
+            <thead>
+              <tr>
+                <th>ID Number</th>
+                <th>ID Type</th>
+                <th>Date Captured</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="empty-row">
+                <td colspan="3">
+                  <div class="empty-state">
+                    <span class="big">🪪</span>
+                    No unique IDs captured yet.<br />
+                    Use <b>FingerPrint</b> or add a row below.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-card-footer">
+            <button type="button" class="btn-mini" data-add-row="uniqueIdTable">＋ Add ID</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Service Point IDs -->
+        <div class="table-card">
+          <div class="table-card-header">
+            Service Point IDs
+            <span class="badge">Service Points</span>
+          </div>
+          <table id="servicePointTable">
+            <thead>
+              <tr>
+                <th>Service Point</th>
+                <th>ID Number</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="empty-row">
+                <td colspan="2">
+                  <div class="empty-state">
+                    <span class="big">🏥</span>
+                    No service point IDs yet.<br />
+                    Add one below.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-card-footer">
+            <button type="button" class="btn-mini" data-add-row="servicePointTable">＋ Add Service Point</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ---------- Bottom action bar ---------- -->
+      <div class="bottom-actions">
+        <button type="button" class="btn-delete" id="btnDelete">
+          🗑️ DELETE
+        </button>
+        <button type="button" class="btn-save" id="btnSave">
+          💾 Save
+        </button>
+      </div>
+
+    </main>
+
+    <!-- ================= ASIDE ================= -->
+    <aside class="aside">
+      <div class="aside-panel">
+        <h4>Facility Registry</h4>
+        <p>Are your health facility's details complete and correct in the Online Facility Registry? Please check:</p>
+        <a href="https://link1/portal/registry" target="_blank" rel="noopener">
+          Registry record for JoyFull Regional Hospital
+        </a>
+      </div>
+
+      <div class="aside-panel help">
+        <h4>Help Desk</h4>
+        <p>Need assistance? Contact the support team.</p>
+        <a href="mailto:helpdesk@joyfull.org.uk">helpdesk@joyfull.org.uk</a>
+      </div>
+
+      <div class="aside-panel info">
+        <h4>More Information</h4>
+        <p>Learn more about biometric registration &amp; verification.</p>
+        <button class="btn btn-outline" type="button">More Info</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <div class="footer-item"><b>Dataset Version</b> 1.02 v4.301</div>
+    <div class="footer-item"><b>Front-End Version</b> 1.02 v4.301 Production</div>
+    <div class="footer-item">
+      <span class="status-dot"></span>
+      <b>Database Link Status:</b> Online — <span>CTCdata</span>
+    </div>
+    <div class="footer-item"><b>Server Type</b> PostGre Server (CTC-SERVER)</div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✅</span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/biometric.js"></script>
+</body>
+</html>

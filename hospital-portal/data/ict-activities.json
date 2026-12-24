@@ -603,11 +603,7 @@
     "assetType": "Switch",
     "location": "Head Office - FL2",
     "relatedTicket": null,
-    "officerAssigned": {
-      "employeeId": "EMP001",
-      "fullName": "System Administrator",
-      "department": "ICT"
-    },
+    "officerAssigned": {"employeeId": "EMP003","fullName": "Ramadhan Ramadhan","department": "ICT"},
     "reportedProblem": "Scanner producing blank pages",
     "workDone": "Applied firmware update and re-tested.",
     "attachments": [

@@ -1,0 +1,602 @@
+/* ============================================================
+   LOGIN PAGE — CTC DATABASE SYSTEM  (v2: Slideshow)
+   ============================================================ */
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--bg);
+}
+
+/* ------------------------------------------------------------
+   LEFT — BRANDING / SLIDESHOW PANEL
+   ------------------------------------------------------------ */
+.login-brand {
+  position: relative;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700) 55%, var(--green-500));
+  transition: background 900ms ease;
+}
+
+/* Slide-specific accent gradients */
+.login-brand[data-accent="green"] {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212,160,23,.35), transparent 45%),
+    linear-gradient(135deg, #0b3d2e 0%, #146c43 55%, #1e9e63 100%);
+}
+.login-brand[data-accent="gold"] {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(30,158,99,.35), transparent 45%),
+    linear-gradient(135deg, #5a4308 0%, #b8860b 55%, #d4a017 100%);
+}
+.login-brand[data-accent="red"] {
+  background:
+    radial-gradient(circle at 85% 85%, rgba(212,160,23,.30), transparent 45%),
+    linear-gradient(135deg, #4a0d0d 0%, #a61b1b 55%, #d62828 100%);
+}
+
+/* Decorative gold ring */
+.login-brand::before {
+  content: "";
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 199, 94, .35);
+  box-shadow: 0 0 0 30px rgba(240, 199, 94, .08);
+  pointer-events: none;
+}
+
+.login-brand::after {
+  content: "";
+  position: absolute;
+  bottom: -100px; left: -100px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,.25), transparent 70%);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   PROGRESS BAR (top of brand panel)
+   ------------------------------------------------------------ */
+.slide-progress {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255,255,255,.15);
+  z-index: 5;
+  overflow: hidden;
+}
+.slide-progress .bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+  border-radius: 0 4px 4px 0;
+  transition: width 100ms linear;
+}
+
+/* ------------------------------------------------------------
+   BRAND TOP (logo)
+   ------------------------------------------------------------ */
+.brand-top { position: relative; z-index: 2; }
+
+.brand-badge {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 36px;
+}
+.brand-badge .brand-logo {
+  width: 54px; height: 54px;
+  font-size: 18px;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.18);
+}
+.brand-badge .brand-text span { font-size: 17px; font-weight: 700; }
+.brand-badge .brand-text small { font-size: 12px; color: var(--gold-300); }
+
+/* ------------------------------------------------------------
+   SLIDESHOW VIEWPORT
+   ------------------------------------------------------------ */
+.slideshow {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: 20px 0;
+}
+
+.slides-track {
+  position: relative;
+  display: grid;
+  place-items: start;
+  min-height: 300px;
+}
+
+/* Each slide is absolutely stacked; only the active one is visible */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms ease, transform 520ms ease;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.slide.is-leaving {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+/* Slide typography */
+.slide .kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-bottom: 14px;
+}
+.slide .kicker::before {
+  content: "";
+  width: 22px; height: 2px;
+  background: var(--gold-500);
+  border-radius: 2px;
+}
+
+.slide h1 {
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -.6px;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+.slide h1 em {
+  font-style: normal;
+  color: var(--gold-300);
+}
+
+.slide p {
+  font-size: 15px;
+  color: rgba(255,255,255,.86);
+  max-width: 440px;
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.slide .slide-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 440px;
+}
+.slide .slide-bullets li {
+  list-style: none;
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,.9);
+}
+.slide .slide-bullets .tick {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--gold-500);
+  color: var(--green-900);
+  display: grid; place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+/* Slide icon (big emoji badge) */
+.slide .slide-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  display: grid; place-items: center;
+  font-size: 30px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.22);
+  margin-bottom: 20px;
+  backdrop-filter: blur(4px);
+}
+
+/* ------------------------------------------------------------
+   SLIDESHOW CONTROLS (dots + arrows)
+   ------------------------------------------------------------ */
+.slide-controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+.slide-dots button {
+  width: 26px; height: 4px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,.28);
+  cursor: pointer;
+  padding: 0;
+  transition: background .25s ease, width .25s ease;
+}
+.slide-dots button.is-active {
+  background: var(--gold-500);
+  width: 44px;
+}
+.slide-dots button:hover:not(.is-active) {
+  background: rgba(255,255,255,.55);
+}
+
+.slide-arrows {
+  display: flex;
+  gap: 8px;
+}
+.slide-arrows button {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(255,255,255,.10);
+  color: var(--white);
+  font-size: 16px;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background .18s ease, transform .18s ease;
+}
+.slide-arrows button:hover {
+  background: rgba(255,255,255,.24);
+  transform: translateY(-1px);
+}
+.slide-arrows button:active { transform: translateY(0); }
+
+/* Pause indicator */
+.slide-pause-badge {
+  position: absolute;
+  top: 18px; right: 20px;
+  z-index: 4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--green-900);
+  background: var(--gold-300);
+  padding: 4px 10px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+.login-brand.is-paused .slide-pause-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------
+   BRAND BOTTOM (metadata)
+   ------------------------------------------------------------ */
+.brand-bottom {
+  position: relative; z-index: 2;
+  font-size: 12px;
+  color: rgba(255,255,255,.72);
+  display: flex; flex-direction: column; gap: 5px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+.brand-bottom b { color: var(--gold-300); }
+
+/* ------------------------------------------------------------
+   RIGHT — FORM PANEL (unchanged from v1)
+   ------------------------------------------------------------ */
+.login-form-wrap {
+  display: grid;
+  place-items: center;
+  padding: 40px 32px;
+  background: var(--surface);
+}
+
+.login-card { width: 100%; max-width: 420px; }
+
+.login-card .eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--green-700);
+  margin-bottom: 8px;
+}
+
+.login-card h2 {
+  font-size: 26px;
+  color: var(--ink-900);
+  letter-spacing: -.4px;
+  margin-bottom: 6px;
+}
+
+.login-card .subtitle {
+  font-size: 13.5px;
+  color: var(--ink-500);
+  margin-bottom: 28px;
+}
+
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-700);
+  margin-bottom: 7px;
+  letter-spacing: .2px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 14px;
+  font-size: 15px;
+  color: var(--ink-500);
+  pointer-events: none;
+}
+
+.input-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 42px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink-900);
+  background: var(--white);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.input-group input::placeholder { color: var(--ink-300); }
+.input-group input:focus {
+  outline: none;
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 4px rgba(30, 158, 99, .14);
+}
+.input-group:focus-within .icon { color: var(--green-700); }
+
+.input-group .toggle-pw {
+  position: absolute;
+  right: 8px;
+  width: 36px; height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--ink-500);
+  display: grid; place-items: center;
+  transition: background .15s ease, color .15s ease;
+}
+.input-group .toggle-pw:hover {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 22px;
+  font-size: 13px;
+}
+
+.checkbox {
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer;
+  color: var(--ink-700);
+  user-select: none;
+}
+.checkbox input {
+  appearance: none;
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--ink-300);
+  border-radius: 5px;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: .15s ease;
+  background: var(--white);
+}
+.checkbox input:checked {
+  background: var(--green-500);
+  border-color: var(--green-500);
+}
+.checkbox input:checked::after {
+  content: "✓";
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 900;
+}
+.checkbox input:focus-visible {
+  outline: 3px solid rgba(30,158,99,.28);
+  outline-offset: 1px;
+}
+
+.forgot-link { color: var(--green-700); font-weight: 700; }
+.forgot-link:hover { color: var(--gold-700); }
+
+.btn-login {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--green-700), var(--green-500));
+  color: var(--white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  box-shadow: 0 6px 18px rgba(20, 108, 67, .28);
+}
+.btn-login:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(20, 108, 67, .36);
+  transform: translateY(-1px);
+}
+.btn-login:active { transform: translateY(0); }
+
+.btn-login .spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+.btn-login.loading .spinner { display: block; }
+.btn-login.loading .label { opacity: .75; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.alert {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  margin-bottom: 18px;
+  border: 1px solid transparent;
+}
+.alert.show { display: flex; }
+.alert.error {
+  background: var(--red-100);
+  border-color: var(--red-500);
+  color: var(--red-700);
+}
+.alert .alert-icon { font-size: 15px; line-height: 1.4; }
+
+.login-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 26px 0 18px;
+  color: var(--ink-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.security-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-300);
+  font-size: 12.5px;
+  color: var(--ink-700);
+  line-height: 1.55;
+}
+.security-note .lock { font-size: 15px; }
+
+.login-help {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-500);
+}
+.login-help a { font-weight: 700; }
+
+.db-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--green-100);
+  border: 1px solid rgba(30,158,99,.35);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green-700);
+}
+.db-status.offline {
+  background: var(--red-100);
+  border-color: rgba(214,40,40,.35);
+  color: var(--red-700);
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 960px) {
+  .login-shell { grid-template-columns: 1fr; }
+
+  .login-brand {
+    padding: 28px 24px 20px;
+    min-height: 240px;
+  }
+  .brand-badge { margin-bottom: 18px; }
+  .brand-badge .brand-logo { width: 44px; height: 44px; font-size: 15px; }
+  .brand-badge .brand-text span { font-size: 15px; }
+
+  .slideshow { padding: 8px 0; }
+  .slides-track { min-height: 170px; }
+  .slide .slide-icon { display: none; }
+  .slide h1 { font-size: 24px; margin-bottom: 8px; }
+  .slide p { font-size: 13px; margin-bottom: 0; }
+  .slide .slide-bullets { display: none; }
+
+  .slide-controls { margin-top: 14px; }
+  .brand-bottom { display: none; }
+  .slide-pause-badge { display: none; }
+}
+
+@media (max-width: 520px) {
+  .login-form-wrap { padding: 28px 20px; }
+  .login-card h2 { font-size: 22px; }
+  .form-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .slide h1 { font-size: 20px; }
+  .slide p { font-size: 12.5px; }
+}
+
+/* ------------------------------------------------------------
+   REDUCED MOTION
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide-progress .bar,
+  .login-brand,
+  .slide-dots button,
+  .slide-arrows button {
+    transition: none !important;
+  }
+  .btn-login .spinner { animation: none; }
+}

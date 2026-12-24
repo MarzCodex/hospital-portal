@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page Configuration — CTC Database System</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/biometric.css" />
+  <link rel="stylesheet" href="assets/css/login.css" />
+<style>.editor{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.editor .patient-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.preview{padding:32px;justify-content:center}.preview .slide{position:static}</style>
+</head>
+<body class="app-shell">
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">CTC</div>
+      <div class="brand-text">
+        <span>JoyFull Regional Hospital</span>
+        <small>CTC Database System</small>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <a class="btn btn-ghost" href="index.html" data-nav="index.html">🏠 <span class="lbl">Home</span></a>
+      <a class="btn btn-gold" href="login.html" data-confirm="Are you sure you want to log off?">🔒 <span class="lbl">Log Off</span></a>
+      <a class="btn btn-red" href="login.html" data-confirm="Exit the database now?">⏻ <span class="lbl">Exit Database</span></a>
+      <div class="user-chip">
+        <div class="avatar" title="Account Profile">MS</div>
+        <div>
+          <span>Margareth Soipey</span>
+          <small>Data Clerk</small>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <div class="app-body">
+    <main class="main">
+      <div class="crumb-bar">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Main Menu</a><span class="sep">›</span><a href="utilities.html">Utilities</a><span class="sep">›</span><span class="current">Login Page Configuration</span></nav>
+        <a class="btn btn-outline" href="utilities.html">← Back to Utilities</a>
+      </div>
+      <div class="page-head"><h1>Login Page Configuration</h1><p>Add, edit, remove and reorder login slides.</p><div class="rule"></div></div>
+<div class="table-card" style="margin-bottom:18px;overflow:auto"><div class="table-card-header">Login slides</div>
+<table>
+  <thead>
+    <tr><th>#</th>
+      <th>Title</th>
+      <th>Colour</th>
+      <th>Status</th>
+      <th>Actions</th>
+      <th>Updated By</th>
+    </tr></thead>
+    <tbody id="rows">
+
+    </tbody></table>
+    <p id="empty" style="padding:16px">No saved slides. Add one below.</p></div>
+<div class="editor"><form id="form" class="patient-panel" novalidate><h3 id="formTitle">Add slide</h3><div class="patient-grid"><div class="field"><label for="icon">Icon (emoji)</label><input id="icon" maxlength="4"></div><div class="field"><label for="accent">Colour</label><select id="accent"><option value="green">Green</option><option value="gold">Gold</option><option value="red">Red</option></select></div><div class="field"><label for="label">Label</label><input id="label" maxlength="30"></div><div class="field"><label for="title">Title</label><input id="title" maxlength="60"></div><div class="field"><label for="highlight">Highlighted words</label><input id="highlight" maxlength="30"></div><div class="field"><label for="text">Description</label><input id="text" maxlength="180"></div><div class="field"><label for="b1">Bullet 1</label><input id="b1" maxlength="60"></div><div class="field"><label for="b2">Bullet 2</label><input id="b2" maxlength="60"></div><div class="field"><label for="b3">Bullet 3</label><input id="b3" maxlength="60"></div></div>
+<label><input type="checkbox" id="active" checked> Show on login page</label>
+<div class="action-row"><button class="btn-save">Save slide</button><button type="button" class="btn-search" id="cancel">Cancel</button></div></form>
+<div class="login-brand preview" id="pvBox" data-accent="green"><div id="pv"></div></div></div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span></div>
+    </main>
+
+    <!-- ================= ASIDE ================= -->
+    <aside class="aside">
+      <div class="aside-panel">
+        <h4>Facility Registry</h4>
+        <p>Are your health facility's details complete and correct in the Online Facility Registry? Please check:</p>
+        <a href="https://link1/portal/registry" target="_blank" rel="noopener">
+          Registry record for JoyFull Regional Hospital
+        </a>
+      </div>
+
+      <div class="aside-panel help">
+        <h4>Help Desk</h4>
+        <p>Need assistance? Contact the support team.</p>
+        <a href="mailto:helpdesk@joyfull.org.uk">helpdesk@joyfull.org.uk</a>
+      </div>
+
+      <div class="aside-panel info">
+        <h4>More Information</h4>
+        <p>Learn more about system utilities.</p>
+        <button class="btn btn-outline" type="button">More Info</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <div class="footer-item"><b>Dataset Version</b> 1.02 v4.301</div>
+    <div class="footer-item"><b>Front-End Version</b> 1.02 v4.301 Production</div>
+    <div class="footer-item">
+      <span class="status-dot"></span>
+      <b>Online:</b><span>CTCdata</span>
+    </div>
+    <div class="footer-item"><b>Server Type</b> PostGre Server (CTC-SERVER)</div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+<script src="assets/js/slides.js"></script>
+<script src="assets/js/login-config.js"></script>
+</body>
+</html>

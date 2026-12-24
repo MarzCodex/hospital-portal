@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CTC Database System</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/login.css" />
+</head>
+<body>
+
+  <div class="login-shell">
+
+    <!-- ============================================================
+         LEFT — BRANDING / SLIDESHOW PANEL
+         ============================================================ -->
+    <section
+      class="login-brand"
+      id="brandPanel"
+      data-accent="green"
+      tabindex="0"
+      aria-label="System highlights slideshow"
+    >
+
+      <!-- Progress bar -->
+      <div class="slide-progress" aria-hidden="true">
+        <div class="bar" id="slideProgressBar"></div>
+      </div>
+
+      <!-- Pause badge -->
+      <div class="slide-pause-badge">Paused</div>
+
+      <!-- Logo badge -->
+      <div class="brand-top">
+        <div class="brand-badge">
+          <div class="brand-logo">CTC</div>
+          <div class="brand-text">
+            <span>JoyFull Regional Hospital</span>
+            <small>CTC Database System</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slideshow -->
+      <div class="slideshow">
+
+        <div class="slides-track" id="slidesTrack">
+
+          <!-- Slide 1 — Overview -->
+          <article class="slide is-active" data-accent="green">
+            <div class="slide-icon">🏥</div>
+            <span class="kicker">Welcome</span>
+            <h1>Care, treatment &amp; <em>data</em><br />in one secure place.</h1>
+            <p>
+              The CTC Database System supports HIV/AIDS patient treatment cycles —
+              from registration and visits to pharmacy, lab requests and national
+              reporting.
+            </p>
+            <ul class="slide-bullets">
+              <li><span class="tick">✓</span> Centralised patient records across all modules</li>
+              <li><span class="tick">✓</span> Biometric identity verification</li>
+              <li><span class="tick">✓</span> Secure reporting and NASHCoP exports</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="slide-controls">
+          <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide navigation"></div>
+          <div class="slide-arrows">
+            <button type="button" id="slidePrev" aria-label="Previous slide">‹</button>
+            <button type="button" id="slideNext" aria-label="Next slide">›</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Metadata -->
+      <div class="brand-bottom">
+        <div><b>Dataset Version</b> 1.02 v4.301</div>
+        <div><b>Front-End Version</b> 1.02 v4.301 Production</div>
+        <div><b>Server</b> PostGre Server (CTC-SERVER)</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RIGHT — LOGIN FORM (unchanged)
+         ============================================================ -->
+    <section class="login-form-wrap">
+      <div class="login-card">
+
+        <div class="eyebrow">Welcome Back</div>
+        <h2>Sign in to your account</h2>
+        <p class="subtitle">Enter your credentials to access the database.</p>
+
+        <div class="alert error" id="loginAlert" role="alert">
+          <span class="alert-icon">⚠️</span>
+          <span id="loginAlertMsg"></span>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="input-group">
+              <span class="icon">👤</span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="e.g. jmwangi"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <span class="icon">🔑</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pw"
+                id="togglePw"
+                aria-label="Show password"
+              >👁️</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              Remember me
+            </label>
+            <a class="forgot-link" href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-login" id="loginBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="label">Sign In</span>
+          </button>
+        </form>
+
+        <div class="login-divider">Secure Access</div>
+
+        <div class="security-note">
+          <span class="lock">🔒</span>
+          <span>
+            This system contains confidential patient health information.
+            Unauthorised access is prohibited. All activity is logged and
+            monitored.
+          </span>
+        </div>
+
+        <div class="db-status" id="dbStatus">
+          <span class="status-dot"></span>
+          Online: CTCdata
+        </div>
+
+        <p class="login-help">
+          Need help signing in?
+          <a href="mailto:helpdesk@joyfull.org.uk">helpdesk@joyfull.org.uk</a>
+        </p>
+
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/slides.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
