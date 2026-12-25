@@ -1,7 +1,7 @@
 // ========== CONFIGURATION ==========
 const FILE_NAMES = {
     price_package: '../../data/NHIF_ZHSF_price_list (new).json',
-    visit_types: '../../data/visit-types.json'
+    guidelines: '../../data/nhif-guidelines.json'
 };
 
 // ========== GLOBAL VARIABLES ==========
@@ -48,7 +48,9 @@ const benefitSchemes = {
     8001: "NMB Health Insurance Scheme",
     9001: "DCB Health Insurance Scheme",
     10001: "WVT Health Insurance Scheme",
-    10002: "PSSF Benefit Scheme"
+    10002: "PSSF Benefit Scheme",
+    10003: "Umoja Afya Benefit Scheme",
+    10004: "PCCB Benefit Scheme"
 };
 
 const itemTypes = {
@@ -148,7 +150,7 @@ function getColumnConfigs(fileType) {
                 'MaximumQuantityOutPatient', 'MaximumQuantityInPatient', 'HasCoPayment'
             ]
         };
-    } else if (fileType === 'visit_types') {
+    } else if (fileType === 'guidelines') {
         return {
             mainTableColumns: [
                 'VisitTypeID', 'VisitTypeName', 'RequiredInput', 'Alias',
@@ -210,6 +212,7 @@ async function autoLoadData(fileType, fileName) {
         renderTableHeader();
         calculateStats();
         renderTable();
+        loadItemTypes(fileType);
         
         showNotification(`Loaded ${data.length} items (${endTime - startTime}ms)`, 'success');
         
@@ -245,7 +248,7 @@ async function autoLoadData(fileType, fileName) {
 // ========== TAB SWITCHING ==========
 function switchTab(tabId) {
     const priceBtn = document.querySelector('[data-tab="price"]');
-    const visitsBtn = document.querySelector('[data-tab="visits"]');
+    const guidelinesBtn = document.querySelector('[data-tab="guidelines"]');
     const currentActive = document.querySelector('.tab-btn.active');
     const currentTab = currentActive ? currentActive.getAttribute('data-tab') : null;
     
@@ -253,12 +256,12 @@ function switchTab(tabId) {
     
     if (tabId === 'price') {
         priceBtn?.classList.add('active');
-        visitsBtn?.classList.remove('active');
+        guidelinesBtn?.classList.remove('active');
         autoLoadData('price_package', FILE_NAMES.price_package);
     } else {
-        visitsBtn?.classList.add('active');
+        guidelinesBtn?.classList.add('active');
         priceBtn?.classList.remove('active');
-        autoLoadData('visit_types', FILE_NAMES.visit_types);
+        autoLoadData('guidelines', FILE_NAMES.guidelines);
     }
 }
 
@@ -268,16 +271,16 @@ function checkUrlForTab() {
     
     if (hash.includes('tab=price')) {
         const priceTab = document.querySelector('[data-tab="price"]');
-        const visitsTab = document.querySelector('[data-tab="visits"]');
+        const guidelinesTab = document.querySelector('[data-tab="guidelines"]');
         priceTab?.classList.add('active');
-        visitsTab?.classList.remove('active');
+        guidelinesTab?.classList.remove('active');
         autoLoadData('price_package', FILE_NAMES.price_package);
-    } else if (hash.includes('tab=visits')) {
-        const visitsTab = document.querySelector('[data-tab="visits"]');
+    } else if (hash.includes('tab=guidelines')) {
+        const guidelinesTab = document.querySelector('[data-tab="guidelines"]');
         const priceTab = document.querySelector('[data-tab="price"]');
-        visitsTab?.classList.add('active');
+        guidelinesTab?.classList.add('active');
         priceTab?.classList.remove('active');
-        autoLoadData('visit_types', FILE_NAMES.visit_types);
+        autoLoadData('guidelines', FILE_NAMES.guidelines);
     }
 }
 
@@ -306,7 +309,7 @@ function initializeColumns(data, fileType) {
     }
     
     columnDefinitions.forEach(col => {
-        if (col.key !== 'Action') {
+        if (col.key !== 'Action' && col.key !== 'ItemTypeID') {
             const option = document.createElement('option');
             option.value = col.key;
             option.textContent = col.displayName;
@@ -315,6 +318,16 @@ function initializeColumns(data, fileType) {
     });
     
     if (fileType === 'price_package') populateSchemeDropdown();
+    populateItemTypeDropdown(fileType);
+     filterSelect.refresh?.();
+}
+function populateItemTypeDropdown(fileType) {
+    const select = document.getElementById('item-type-filter');
+    select.innerHTML = '<option value="">All Item Types</option>';
+    Object.entries(itemTypes).forEach(([id, name]) => select.add(new Option(`${id} - ${name}`, id)));
+    select.refresh?.();
+    // Visit Types have no item type, so hide the filter there
+    if (select.wrapper) select.wrapper.style.display = fileType === 'price_package' ? 'inline-block' : 'none';
 }
 
 function populateSchemeDropdown() {
@@ -542,8 +555,11 @@ function filterItems() {
     const column = document.getElementById('column-filter').value;
     const filterValue = document.getElementById('filter-value').value.toLowerCase();
     const schemeValue = document.getElementById('scheme-value').value;
+    const itemType = currentFileType === 'price_package'
+    ? document.getElementById('item-type-filter').value : '';
     
     filteredItems = allItems.filter(item => {
+        if (itemType && String(item.ItemTypeID) !== itemType) return false;
         if (search) {
             const matches = Object.values(item).some(val => val != null && String(val).toLowerCase().includes(search));
             if (!matches) return false;
@@ -569,6 +585,8 @@ function resetFilters() {
     document.getElementById('filter-value').value = '';
     document.getElementById('filter-value').style.display = 'none';
     document.getElementById('scheme-value').value = '';
+    document.getElementById('item-type-filter').value = '';
+    ['item-type-filter', 'column-filter'].forEach(id => document.getElementById(id).refresh?.());
     document.getElementById('scheme-value').style.display = 'none';
     document.getElementById('pageSize').value = '20';
     
@@ -778,7 +796,7 @@ function exportAsJSON() {
         return;
     }
     
-    const fileTypeName = currentFileType === 'price_package' ? 'NHIF_Price_Package' : 'Visit_Types';
+    const fileTypeName = currentFileType === 'price_package' ? 'NHIF_Price_Package' : 'guidelines';
     const now = new Date();
     const timestamp = now.toISOString().slice(0, 19).replace(/:/g, '-');
     
@@ -804,7 +822,7 @@ function exportAsJSON() {
             MaximumQuantityInPatient: item.MaximumQuantityInPatient || null,
             HasCoPayment: item.HasCoPayment || false
         }));
-    } else if (currentFileType === 'visit_types') {
+    } else if (currentFileType === 'guidelines') {
         // For visit types, export all fields
         exportData = filteredItems.map(item => ({
             VisitTypeID: item.VisitTypeID || null,
@@ -842,18 +860,18 @@ function exportAsJSON() {
 document.addEventListener('DOMContentLoaded', () => {
     // Tab event listeners
     const priceTab = document.querySelector('[data-tab="price"]');
-    const visitsTab = document.querySelector('[data-tab="visits"]');
+    const guidelinesTab = document.querySelector('[data-tab="guidelines"]');
     const refreshBtn = document.getElementById('refresh-data');
     
     if (priceTab) priceTab.addEventListener('click', () => switchTab('price'));
-    if (visitsTab) visitsTab.addEventListener('click', () => switchTab('visits'));
+    if (guidelinesTab) guidelinesTab.addEventListener('click', () => switchTab('guidelines'));
     if (refreshBtn) {
         refreshBtn.addEventListener('click', () => {
             const activeTab = document.querySelector('.tab-btn.active');
             if (activeTab) {
                 const tabId = activeTab.getAttribute('data-tab');
                 if (tabId === 'price') autoLoadData('price_package', FILE_NAMES.price_package);
-                else autoLoadData('visit_types', FILE_NAMES.visit_types);
+                else autoLoadData('guidelines', FILE_NAMES.guidelines);
             }
         });
     }
@@ -871,6 +889,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const txtOption = document.getElementById('export-txt-option');
     const jsonOption = document.getElementById('export-json-option');
     const exportModal = document.getElementById('export-modal');
+    const itemTypeFilter = document.getElementById('item-type-filter');
+            makeSearchable(itemTypeFilter);
+            makeSearchable(columnFilter);
+            itemTypeFilter.addEventListener('change', filterItems);
     
     if (searchInput) searchInput.addEventListener('input', filterItems);
     if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetFilters);
@@ -919,4 +941,47 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 500);
     }
 });
+async function loadItemTypes(fileType) {
+    const show = fileType === 'guidelines';
+    const section = document.getElementById('item-types-section');
+    document.getElementById('visit-types-title').style.display = show ? 'block' : 'none';
+    section.style.display = show ? 'block' : 'none';
+    if (!show) return;
 
+    const columns = ['ItemTypeID', 'TypeName', 'Alias', 'ItemGroup', 'Available',
+                     'CreatedBy', 'DateCreated', 'LastModifiedBy', 'LastModified'];
+    const table = document.getElementById('item-types-table');
+    try {
+        const response = await fetch('../../data/item-types.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rows = await response.json();
+
+        table.tHead.replaceChildren();
+        table.tBodies[0].replaceChildren();
+
+        const header = table.tHead.insertRow();
+        columns.forEach(col => {
+            const th = document.createElement('th');
+            th.textContent = col;
+            header.appendChild(th);
+        });
+
+        rows.forEach(item => {
+            const tr = table.tBodies[0].insertRow();
+            columns.forEach(col => {
+                let value = item[col] ?? '-';
+                if (typeof value === 'boolean') value = value ? 'Yes' : 'No';
+                else if (col.startsWith('Date') || col === 'LastModified') value = String(value).split('T')[0];
+                tr.insertCell().textContent = value;
+            });
+        });
+        // Show 9 rows; the rest scroll
+        const tenth = table.tBodies[0].rows[9];
+        document.getElementById('item-types-scroll').style.maxHeight = tenth
+            ? `${tenth.getBoundingClientRect().top - table.getBoundingClientRect().top}px`
+            : 'none';
+    } catch (error) {
+        console.error('Item types failed to load:', error);
+        showNotification('Could not load item types', 'error');
+    }
+}

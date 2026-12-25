@@ -90,14 +90,16 @@
     <section class="login-form-wrap">
       <div class="login-card">
 
-        <div class="eyebrow">Welcome Back</div>
-        <h2>Sign in to your account</h2>
+        <div class="eyebrow">Welcome to:</div>
+        <h2>CTC Database System</h2>
         <p class="subtitle">Enter your credentials to access the database.</p>
 
         <div class="alert error" id="loginAlert" role="alert">
           <span class="alert-icon">⚠️</span>
           <span id="loginAlertMsg"></span>
         </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
         <form id="loginForm" novalidate>
 
@@ -109,7 +111,7 @@
                 type="text"
                 id="username"
                 name="username"
-                placeholder="e.g. jmwangi"
+                placeholder="Username"
                 autocomplete="username"
                 autocapitalize="none"
                 spellcheck="false"
@@ -126,7 +128,7 @@
                 type="password"
                 id="password"
                 name="password"
-                placeholder="Enter your password"
+                placeholder="Password"
                 autocomplete="current-password"
                 required
               />
@@ -144,7 +146,7 @@
               <input type="checkbox" name="remember" />
               Remember me
             </label>
-            <a class="forgot-link" href="#">Forgot password?</a>
+            <a class="forgot-link">Forgot password?</a>
           </div>
 
           <button type="submit" class="btn-login" id="loginBtn">
@@ -177,8 +179,8 @@
       </div>
     </section>
   </div>
-
   <script src="assets/js/slides.js"></script>
   <script src="assets/js/login.js"></script>
+
 </body>
 </html>

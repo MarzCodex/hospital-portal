@@ -1,0 +1,200 @@
+[
+  {
+    "ItemTypeID": 1,
+    "TypeName": "Registration/Consultation Charges",
+    "Alias": "REGISTRATION_FEE",
+    "ItemGroup": "Registration",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:18:04.71"
+  },
+  {
+    "ItemTypeID": 2,
+    "TypeName": "Inpatient Charges",
+    "Alias": "INPATIENT_CHARGES",
+    "ItemGroup": "Inpatient",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:12:45.613"
+  },
+  {
+    "ItemTypeID": 3,
+    "TypeName": "Medicine and Consumables",
+    "Alias": "OUTPATIENT_CHARGES",
+    "ItemGroup": "Outpatient",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:16:13.517"
+  },
+  {
+    "ItemTypeID": 4,
+    "TypeName": "Surgical Charges",
+    "Alias": "SURGERY",
+    "ItemGroup": "Surgery",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:13:13.6"
+  },
+  {
+    "ItemTypeID": 5,
+    "TypeName": "Diagnostic Examinations",
+    "Alias": "INVESTIGATION",
+    "ItemGroup": "Investigation",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:17:00.64"
+  },
+  {
+    "ItemTypeID": 6,
+    "TypeName": "Procedural Charges",
+    "Alias": "PROCEDURAL_CHARGES",
+    "ItemGroup": "Procedure",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:13:40.93"
+  },
+  {
+    "ItemTypeID": 7,
+    "TypeName": "Other Charges",
+    "Alias": "OTHER_CHARGES",
+    "ItemGroup": "Others",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:13:47.57"
+  },
+  {
+    "ItemTypeID": 8,
+    "TypeName": "Major Surgeries",
+    "Alias": "SURGERY",
+    "ItemGroup": "Surgery",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:17:24.14"
+  },
+  {
+    "ItemTypeID": 9,
+    "TypeName": "Specialized Surgeries",
+    "Alias": "SURGERY",
+    "ItemGroup": "Surgery",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:17:35.673"
+  },
+  {
+    "ItemTypeID": 10,
+    "TypeName": "Specialized Procedures",
+    "Alias": "PROCEDURAL_CHARGES",
+    "ItemGroup": "Procedure",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:17:43.547"
+  },
+  {
+    "ItemTypeID": 11,
+    "TypeName": "Cardiac Services",
+    "Alias": "SURGERY",
+    "ItemGroup": "Surgery",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2021-11-27T06:28:19.46",
+    "LastModifiedBy": null,
+    "LastModified": "2021-05-13T10:17:50.017"
+  },
+  {
+    "ItemTypeID": 12,
+    "TypeName": "Optical Services",
+    "Alias": "OPTICAL_SERVICES",
+    "ItemGroup": "Optical",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T08:57:53.893",
+    "LastModifiedBy": null,
+    "LastModified": "2024-03-19T08:59:19.86"
+  },
+  {
+    "ItemTypeID": 13,
+    "TypeName": "Physio and Occupational Services",
+    "Alias": "PHYSIO_OCCUPATIONAL_SERVICES",
+    "ItemGroup": "Physio",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T09:00:17.673",
+    "LastModifiedBy": null,
+    "LastModified": "2024-03-20T09:06:06.427"
+  },
+  {
+    "ItemTypeID": 14,
+    "TypeName": "Evacuation Services",
+    "Alias": "EVACUATION_SERVICES",
+    "ItemGroup": "Evacuation",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T09:02:45.123",
+    "LastModifiedBy": null,
+    "LastModified": null
+  },
+  {
+    "ItemTypeID": 15,
+    "TypeName": "Medical Appliance",
+    "Alias": "MEDICAL_APPLIANCE",
+    "ItemGroup": "Appliance",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T09:03:35.157",
+    "LastModifiedBy": null,
+    "LastModified": "2024-03-19T09:03:58.717"
+  },
+  {
+    "ItemTypeID": 16,
+    "TypeName": "Renal Services",
+    "Alias": "RENAL_SERVICES",
+    "ItemGroup": "Renal",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T09:04:52.797",
+    "LastModifiedBy": null,
+    "LastModified": null
+  },
+  {
+    "ItemTypeID": 17,
+    "TypeName": "Oncology Services",
+    "Alias": "ONCOLOGY_SERVICES",
+    "ItemGroup": "Oncology",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T09:05:49.17",
+    "LastModifiedBy": null,
+    "LastModified": null
+  },
+  {
+    "ItemTypeID": 18,
+    "TypeName": "Implant Services",
+    "Alias": "IMPLANT_SERVICES",
+    "ItemGroup": "Implant",
+    "Available": true,
+    "CreatedBy": null,
+    "DateCreated": "2024-03-19T09:06:34.903",
+    "LastModifiedBy": null,
+    "LastModified": null
+  }
+]

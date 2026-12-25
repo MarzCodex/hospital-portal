@@ -177,6 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 900);
   });
+  
+  /* Forgot password: reuse the login alert */
+document.querySelector(".forgot-link").addEventListener("click", (e) => {
+  e.preventDefault();
+  showError("Contact System Administrator at helpdesk@joyfull.org.uk for Account Management Concerns.");
+});
 
   /* Autofocus username */
   usernameEl.focus();
