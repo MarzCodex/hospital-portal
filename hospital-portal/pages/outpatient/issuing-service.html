@@ -6,165 +6,56 @@
     <title>Hospital Service Portal | Issuing Service</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../../assets/css/common.css">
-    <style>
-        /* ======================================== */
-        /* PAGE-SPECIFIC STYLES                     */
-        /* ======================================== */
+<style>
+/* ===== Page and tabs ===== */
+.page-container{padding:14px 18px;margin:14px;background:var(--white);border:1px solid #dfe5ea;border-radius:14px;box-shadow:0 2px 8px rgba(44,62,80,.08)}
+.approval-tabs{background:#fff;display:flex;flex-wrap:wrap;gap:6px;padding:6px 4px 10px;margin-bottom:14px;border-bottom:1px solid #e8edf2}
+.tab-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border:none;border-radius:20px;background:transparent;color:var(--secondary);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:all .3s}
+.tab-btn:hover{background:var(--light);color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:#fff}
+.tab-btn:focus-visible{outline:3px solid rgba(52,152,219,.4);outline-offset:2px}
 
-        .page-container {
-            padding: 10px;
-            margin: 0;
-            background: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
+/* ===== Filters ===== */
+.filters-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;margin-bottom:14px;background:#f8fafc;border:1px solid #dfe5ea;border-radius:10px}
+.filters-bar input,.filters-bar select{height:36px;padding:0 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff}
+.filters-bar input:hover,.filters-bar select:hover{border-color:var(--primary)}
+.filters-bar input:focus,.filters-bar select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(52,152,219,.25)}
+.filters-bar input[type="text"]{width:260px}
+.filters-bar input[type="date"]{width:150px}
+.filters-bar .search-btn{height:36px;margin-top:0;padding:0 18px;border-radius:8px}
 
-        /* Secondary Navigation Tabs (redirect-based) */
-        .approval-tabs {
-            background: white;
-            padding: 4px 10px;
-            display: flex;
-            gap: 20px;
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            flex-wrap: wrap;
-        }
+/* ===== Table ===== */
+.table-wrapper{overflow:auto;max-height:max(320px,calc(100vh - 320px));border:1px solid #dfe5ea;border-radius:10px;box-shadow:0 2px 8px rgba(44,62,80,.08)}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff}
+.data-table th,.data-table td{padding:9px 12px;text-align:left;border-bottom:1px solid #e8edf2;font-size:13px}
+.data-table th{position:sticky;top:0;z-index:2;white-space:nowrap;background:var(--secondary);color:#fff;font-weight:600;border-bottom:3px solid var(--success)}
+.data-table tbody tr:nth-child(even){background:#f8fafc}
+.data-table tbody tr:hover{background:#eaf4fc}
 
-        .tab-btn {
-            color: var(--secondary);
-            padding: 8px 16px;
-            border-radius: 20px;
-            transition: all 0.3s;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
+/* ===== Title, reference codes and amounts ===== */
+.page-container h3{color:var(--secondary);font-size:19px;padding-bottom:8px;margin-bottom:12px;border-bottom:3px solid var(--success)}
+.page-container h3 i{color:var(--success);margin-right:8px}
+.filters-bar label{font-size:13px;font-weight:600;color:var(--secondary)}
+.filters-bar .search-btn+.search-btn{background:var(--secondary)!important}
+.data-table code{font-size:12.5px!important;background:#f1f5f9!important;border:1px solid #e8edf2;border-radius:6px!important;white-space:nowrap}
+.data-table th:nth-child(6),.data-table th:nth-child(8),.data-table td:nth-child(6),.data-table td:nth-child(8){text-align:right}
+.data-table th:nth-child(7),.data-table td:nth-child(7){text-align:center}
+.amount-cell{font-weight:600;color:#1e8449;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-        .tab-btn:hover {
-            background-color: var(--light);
-            color: var(--primary);
-        }
+/* ===== Empty state ===== */
+.empty-state-small{text-align:center;padding:28px;color:var(--gray)}
 
-        .tab-btn.active {
-            background-color: var(--primary);
-            color: white;
-        }
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-        /* Filters Bar */
-        .filters-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding: 5px;
-            background: #f0f2f5;
-            border: 1px solid #adadad;
-            border-radius: 8px;
-        }
-
-        .filters-bar input,
-        .filters-bar select {
-            padding: 5px 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-            background: white;
-        }
-
-        .filters-bar input[type="text"] {
-            width: 220px;
-        }
-
-        .filters-bar input[type="date"] {
-            width: 150px;
-        }
-
-        .filters-bar .search-btn {
-            margin-top: 0;
-            padding: 5px 10px;
-        }
-
-        /* Table Styles */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        .data-table th,
-        .data-table td {
-            padding: 6px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .data-table th {
-            background: var(--light);
-            font-weight: 600;
-            font-size: 13px;
-        }
-
-        .data-table td {
-            font-size: 13px;
-            border-right: 1px solid var(--border);
-        }
-
-        .data-table tbody tr:hover {
-            background-color: #f1f8ff;
-        }
-
-        /* Empty state */
-        .empty-state-small {
-            text-align: center;
-            padding: 40px;
-            color: var(--gray);
-        }
-
-        /* Table wrapper */
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        /* Biometric icon style */
-        .biometric-yes {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* Service reference code */
-        .service-ref-code {
-            background: #f0f0f0;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-family: 'Courier New', monospace;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .tab-btn {
-                padding: 8px 12px;
-                font-size: 12px;
-            }
-            .data-table th,
-            .data-table td {
-                padding: 6px 8px;
-                white-space: nowrap;
-            }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-    </style>
+/* ===== Responsive ===== */
+@media (max-width:768px){
+    .page-container{margin:8px;padding:12px}
+    .tab-btn{padding:8px 12px;font-size:12px}
+    .filters-bar{flex-direction:column;align-items:stretch}
+    .filters-bar input[type="text"],.filters-bar input[type="date"]{width:100%}
+    .data-table th,.data-table td{padding:6px 8px;white-space:nowrap}
+}
+</style>
 </head>
 <body>
     <!-- Sidebar Container -->

@@ -1379,3 +1379,61 @@ details.form-section[open] > summary.form-section-title {
         justify-content: center;
     }
 }
+/* =====================================================
+   POLISH LAYER (delete from here down to roll back)
+   Matches the polished common.css
+   ===================================================== */
+.page-container{margin:14px;padding:18px 20px;border:1px solid #dfe5ea;border-radius:14px;box-shadow:0 2px 8px rgba(44,62,80,.08)}
+.page-header,.form-header-bar{padding-bottom:10px;margin-bottom:14px;border-bottom:3px solid var(--success)}
+.page-header h2 i,.form-header-bar h2 i{color:var(--success)}
+
+/* ----- Sidebar ----- */
+.ict-sidebar .sidebar-menu a:hover{border-left-color:var(--success)}
+.ict-sidebar .sidebar-menu a.active{color:#fff;border-left-color:var(--success)}
+
+/* ----- Form sections: one calm style, colour kept as an accent ----- */
+.form-section,.vendor-section,.scheduling-section,.discoveries-section,.project-section,.followup-section{background:#fff;border:1px solid #dfe5ea;border-left:4px solid var(--primary);border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(44,62,80,.05)}
+.vendor-section,.scheduling-section{border-left-color:var(--warning)}
+.discoveries-section{border-left-color:var(--success)}
+.project-section{border-left-color:#8e6bbf}
+.form-section-title{margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #e8edf2}
+details.form-section[open]>summary.form-section-title{margin-bottom:12px}
+.vendor-section-title,.scheduling-section-title,.discoveries-section-title,.project-section-title{margin-bottom:10px}
+
+/* ----- Fields: compact and sized to content ----- */
+.form-row{gap:10px 16px;margin-bottom:10px;align-items:start}
+.form-row .form-group{margin-bottom:0;gap:3px}
+.form-row .form-group input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.form-row .form-group select{width:100%;min-width:0;height:36px;padding:0 10px;border-width:1px}
+.form-row .form-group input[type=date]:not([type=checkbox]):not([type=radio]),
+.form-row .form-group input[type=time]:not([type=checkbox]):not([type=radio]){width:11em;max-width:100%}
+.form-row .form-group textarea,.form-group textarea{width:100%;max-width:100%;min-height:72px;border-width:1px}
+.status-group{padding:5px 0;flex-wrap:wrap}
+.multi-select-tags{min-height:36px;padding:4px 8px;border-width:1px}
+.form-actions{margin-top:16px;padding-top:12px;gap:10px}
+.btn-primary,.btn-secondary{padding:9px 20px}
+.btn-primary:hover,.btn-log-new:hover{transform:translateY(-1px)}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.btn-log-new:focus-visible,.btn-change-type:focus-visible,.attachment-btn:focus-visible,.pagination-controls button:focus-visible{outline:3px solid rgba(52,152,219,.35);outline-offset:2px}
+
+/* ----- Stats, filters, table ----- */
+.stats-bar{gap:8px;margin-bottom:12px}
+.filters-bar{gap:8px;padding:10px;margin-bottom:12px;background:#f8fafc;border:1px solid #dfe5ea;border-radius:10px}
+.filters-bar input,.filters-bar select{height:36px;padding-top:0;padding-bottom:0;border-radius:8px}
+.table-wrapper{max-height:max(320px,calc(100vh - 420px));border-color:#dfe5ea;border-radius:10px;box-shadow:0 2px 8px rgba(44,62,80,.08)}
+.activity-table{border-collapse:separate;border-spacing:0}
+.activity-table th{text-transform:none;letter-spacing:0;font-size:13px;border-bottom:3px solid var(--success)}
+.activity-table td{padding:9px 12px;border-bottom-color:#e8edf2}
+.activity-table tbody tr:nth-child(odd){background:#fff}
+.activity-table tbody tr:nth-child(even){background:#f8fafc}
+.activity-table tbody tr:hover{background:#eaf4fc}
+.discoveries-table{border:1px solid #dfe5ea}
+.pagination-bar{padding:10px 0 0;margin-top:4px}
+.pagination-controls button{border-radius:20px}
+.empty-state{padding:36px 20px}
+
+@media (max-width:768px){
+    .page-container{margin:8px;padding:12px}
+    .filters-bar input,.filters-bar select{flex:none}
+    .form-row .form-group input[type=date]:not([type=checkbox]):not([type=radio]),
+    .form-row .form-group input[type=time]:not([type=checkbox]):not([type=radio]){width:100%}
+}

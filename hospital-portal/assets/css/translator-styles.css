@@ -222,3 +222,33 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--success)}
     *,*::before,*::after{animation-duration:.01ms!important;transition:none!important}
     .spinner{animation:spin 1s linear infinite!important;animation-duration:1s!important}
 }
+/* ===== Fixed header and footer ===== */
+@media screen {
+    body.fixed-layout {
+        padding: 0;                 /* removes the gap around header and sidebar */
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;           /* the page itself no longer scrolls */
+    }
+    .fixed-layout .main-content {
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .fixed-layout #header-container,
+    .fixed-layout #footer-container { flex-shrink: 0; }
+
+    .fixed-layout #page-content {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;           /* only this area scrolls */
+        padding: 14px;
+    }
+    .fixed-layout .translator-container { min-height: 100%; }
+    .fixed-layout #table-container {
+        flex: none;
+        max-height: 65vh;           /* keeps the table header in view */
+    }
+}
