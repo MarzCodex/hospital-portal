@@ -345,6 +345,7 @@ function populateSchemeDropdown() {
         option.textContent = schemeName ? `${schemeId} - ${schemeName}` : schemeId;
         schemeValue.appendChild(option);
     });
+    schemeValue.refresh?.();
 }
 
 function updateFilterInput() {
@@ -354,11 +355,11 @@ function updateFilterInput() {
     const selectedValue = columnFilter.value;
     
     filterValue.style.display = 'none';
-    schemeValue.style.display = 'none';
+    schemeValue.wrapper.style.display = 'none';
     
     if (selectedValue === '__scheme__') {
-        schemeValue.style.display = 'block';
-        schemeValue.focus();
+        schemeValue.wrapper.style.display = 'inline-block';
+        schemeValue.wrapper.querySelector('input').focus();
     } else if (selectedValue) {
         filterValue.style.display = 'block';
         filterValue.placeholder = `Filter ${columnFilter.options[columnFilter.selectedIndex].text}...`;
@@ -587,7 +588,9 @@ function resetFilters() {
     document.getElementById('scheme-value').value = '';
     document.getElementById('item-type-filter').value = '';
     ['item-type-filter', 'column-filter'].forEach(id => document.getElementById(id).refresh?.());
-    document.getElementById('scheme-value').style.display = 'none';
+    const scheme = document.getElementById('scheme-value');
+    scheme.wrapper.style.display = 'none';
+    scheme.refresh?.();
     document.getElementById('pageSize').value = '20';
     
     filteredItems = [...allItems];
@@ -892,6 +895,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const itemTypeFilter = document.getElementById('item-type-filter');
             makeSearchable(itemTypeFilter);
             makeSearchable(columnFilter);
+    const schemeDropdown = document.getElementById('scheme-value');
+            makeSearchable(schemeDropdown);
+            schemeDropdown.wrapper.style.display = 'none';   // hidden until "Benefit Scheme" is chosen
             itemTypeFilter.addEventListener('change', filterItems);
     
     if (searchInput) searchInput.addEventListener('input', filterItems);
