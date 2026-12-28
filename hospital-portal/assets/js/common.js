@@ -733,6 +733,59 @@ const DataService = {
 })();
 
 // ========================================
+// MODULE TOGGLES
+// ========================================
+// Setup & Configurations is left out on purpose, so you can't lock yourself out
+const APP_MODULES = {
+    moduleOutpatient:     'outpatient',
+    moduleInpatient:      'inpatient',
+    moduleReferrals:      'referrals',
+    moduleClaims:         'claims',
+    moduleUserManagement: 'user management',
+    moduleServiceGuide:   'service guide',
+    moduleIctWorks:       'ict works'
+};
+
+// Modules that are ON until an admin changes them
+const DEFAULT_ON_MODULES = ['moduleServiceGuide', 'moduleIctWorks'];
+
+function isModuleEnabled(id) {
+    try {
+        const settings = JSON.parse(localStorage.getItem('systemSettings')) || {};
+        if (typeof settings[id] === 'boolean') return settings[id];   // saved choice wins
+    } catch { /* unreadable settings: use the default */ }
+    return DEFAULT_ON_MODULES.includes(id);
+}
+function applyModuleVisibility() {
+    const items = document.querySelectorAll('.sidebar-menu > li, .cards-grid > .card');
+    items.forEach(item => {
+        if (item.dataset.module === undefined) {
+            // Work out the module from the item's links or onclick
+            const targets = [item, ...item.querySelectorAll('a')]
+                .map(el => `${el.getAttribute('href') || ''} ${el.getAttribute('onclick') || ''}`)
+                .join(' ');
+            item.dataset.module = Object.keys(APP_MODULES)
+                .find(id => targets.includes(`/${APP_MODULES[id]}/`)) || '';
+        }
+        const id = item.dataset.module;
+        if (id) item.style.display = isModuleEnabled(id) ? '' : 'none';
+    });
+}
+
+// Stops a disabled module being opened by typing its address
+function guardModulePage() {
+    const path = decodeURIComponent(location.pathname);
+    const id = Object.keys(APP_MODULES).find(m => path.includes(`/pages/${APP_MODULES[m]}/`));
+    if (id && !isModuleEnabled(id)) location.replace('../../index.html');
+}
+
+guardModulePage();
+applyModuleVisibility();
+// The sidebar is loaded later, so apply again when it appears
+new MutationObserver(applyModuleVisibility).observe(document.body, { childList: true, subtree: true });
+window.addEventListener('storage', applyModuleVisibility);
+
+// ========================================
 // EXPOSE FUNCTIONS TO GLOBAL SCOPE
 // ========================================
 
@@ -786,7 +839,7 @@ window.toggleSubmenu = toggleSubmenu;
 window.showDashboard = showDashboard;
 
 // Display helpers
-window.displayAuthorizedMembers = displayAuthorizedMembers;
+if (typeof displayAuthorizedMembers === 'function') window.displayAuthorizedMembers = displayAuthorizedMembers;
 
 // Services modal
 window.openServicesModal = openServicesModal;

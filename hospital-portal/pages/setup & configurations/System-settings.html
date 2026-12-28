@@ -254,6 +254,18 @@
             font-size: 13px;
             color: var(--secondary);
         }
+        .module-grid:not(.expanded) .module-extra { 
+            display: none; 
+        }
+        .btn-view-more { 
+            display: block; margin: 10px auto 0; 
+            padding: 6px 18px; background: #fff; 
+            color: var(--primary); border: 1px solid var(--border); 
+            border-radius: 20px; font-weight: 600; cursor: pointer;
+         }
+        .btn-view-more:hover { 
+            border-color: var(--primary); 
+        }
 
         /* ===== IP Whitelist ===== */
         .ip-list {
@@ -674,10 +686,6 @@
                         <div class="card-header">
                             <i class="fas fa-puzzle-piece"></i>
                             <h3>Module Toggles</h3>
-                            <button class="btn-view-more">
-                                <i class="fas fa-ellipsis-h"></i>View More
-                                <span class="badge-count">5</span>
-                            </button>
                         </div>
 
                         <div class="module-grid">
@@ -736,7 +744,18 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="module-item module-extra">
+                                <div class="module-info"><i class="fas fa-book"></i><span>Service Guide</span></div>
+                                <div class="toggle-switch active" id="moduleServiceGuide" onclick="toggleSwitch('moduleServiceGuide')"><div class="toggle-slider"></div></div>
+                            </div>
+                            <div class="module-item module-extra">
+                                <div class="module-info"><i class="fas fa-computer"></i><span>ICT Works</span></div>
+                                <div class="toggle-switch active" id="moduleIctWorks" onclick="toggleSwitch('moduleIctWorks')"><div class="toggle-slider"></div></div>
+                            </div>
                         </div>
+                        <button type="button" class="btn-view-more"
+                            onclick="this.textContent = document.querySelector('.module-grid').classList.toggle('expanded') ? 'View Less' : 'View More (2)'">View More (2)
+                        </button>
                     </div>
 
                     <!-- ======================================== -->
@@ -1036,6 +1055,7 @@
         // LOAD SETTINGS FROM LOCALSTORAGE
         // ========================================
         function loadSettings() {
+            Object.keys(APP_MODULES).forEach(id => setToggleState(id, isModuleEnabled(id)));
             try {
                 const saved = localStorage.getItem('systemSettings');
                 if (!saved) return;
@@ -1057,13 +1077,6 @@
 
                 setToggleState('requireSpecialChars', settings.requireSpecialChars);
                 setToggleState('enable2FA', settings.enable2FA);
-
-                // Module Toggles
-                setToggleState('moduleOutpatient', settings.moduleOutpatient);
-                setToggleState('moduleInpatient', settings.moduleInpatient);
-                setToggleState('moduleReferrals', settings.moduleReferrals);
-                setToggleState('moduleClaims', settings.moduleClaims);
-                setToggleState('moduleUserManagement', settings.moduleUserManagement);
 
                 // IP Whitelist
                 if (settings.ipAddresses && settings.ipAddresses.length > 0) {
@@ -1142,11 +1155,8 @@
                         enable2FA: document.getElementById('enable2FA').classList.contains('active'),
 
                         // Module Toggles
-                        moduleOutpatient: document.getElementById('moduleOutpatient').classList.contains('active'),
-                        moduleInpatient: document.getElementById('moduleInpatient').classList.contains('active'),
-                        moduleReferrals: document.getElementById('moduleReferrals').classList.contains('active'),
-                        moduleClaims: document.getElementById('moduleClaims').classList.contains('active'),
-                        moduleUserManagement: document.getElementById('moduleUserManagement').classList.contains('active'),
+                        ...Object.fromEntries(Object.keys(APP_MODULES).map(id =>
+                        [id, document.getElementById(id).classList.contains('active')])),
 
                         // IP Whitelist
                         ipAddresses: ipAddresses,
@@ -1173,6 +1183,7 @@
                     };
 
                     localStorage.setItem('systemSettings', JSON.stringify(settings));
+                    applyModuleVisibility();
 
                     document.getElementById('lastUpdated').textContent = `Last updated: ${new Date().toLocaleString()}`;
 
@@ -1213,7 +1224,7 @@
             document.getElementById('passwordExpiryDays').value = '90';
 
             // Reset toggles
-            const defaultActive = ['requireSpecialChars', 'moduleOutpatient', 'moduleInpatient', 'moduleReferrals', 'moduleClaims', 'moduleUserManagement', 'systemAlerts', 'errorReporting', 'auditTrail'];
+            const defaultActive = ['requireSpecialChars', 'moduleServiceGuide', 'moduleIctWorks', 'systemAlerts', 'errorReporting', 'auditTrail'];
             const allToggles = ['requireSpecialChars', 'enable2FA', 'moduleOutpatient', 'moduleInpatient', 'moduleReferrals', 'moduleClaims', 'moduleUserManagement', 'systemAlerts', 'errorReporting', 'auditTrail'];
 
             allToggles.forEach(id => {
